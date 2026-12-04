@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,7 +11,7 @@ internal static class CounterMotion
 {
     sealed class Motion
     {
-        internal GKHLLOOEEFN actor;
+        internal EPLEJJOJJGD actor;
         internal Transform root;
         internal NavMeshAgent agent;
         internal NavMeshObstacle obstacle;
@@ -26,17 +26,17 @@ internal static class CounterMotion
     static int watchedOrder,watchedRound;
     static IntPtr watchedCard;
     static float bestDistance,idleSeconds;
-    internal static bool Owns(GKHLLOOEEFN hero)=>hero!=null && active.ContainsKey(hero.Pointer);
+    internal static bool Owns(EPLEJJOJJGD hero)=>hero!=null && active.ContainsKey(hero.Pointer);
     internal static bool AllowMove(NPCCtrl __instance)=>__instance==null || !active.ContainsKey(__instance.Pointer);
     static bool Usable(Vector3 p)=>float.IsFinite(p.x)&&float.IsFinite(p.y)&&float.IsFinite(p.z);
     static void Attempt(Action action){try{action();}catch(Exception e){DuelCounters.Warn("패링 이동 정리: "+e.Message);}}
-    internal static void Stop(GKHLLOOEEFN hero){
+    internal static void Stop(EPLEJJOJJGD hero){
         if(hero==null)return;
         Attempt(()=>{var npc=hero.TryCast<NPCCtrl>();if(npc!=null)npc.m_listMovePos?.Clear();});
         Attempt(()=>{var agent=hero.GetNavAgent();
             if(agent && agent.enabled && agent.isOnNavMesh){agent.ResetPath();agent.velocity=Vector3.zero;}});
     }
-    internal static void Begin(GKHLLOOEEFN hero,GKHLLOOEEFN defender){
+    internal static void Begin(EPLEJJOJJGD hero,EPLEJJOJJGD defender){
         Complete(hero);
         AnimalDodgeSync.Cancel(hero);
         var root=hero?.GetTransform();var other=defender?.GetTransform();if(!root||!other)return;
@@ -91,7 +91,7 @@ internal static class CounterMotion
             }catch(Exception e){DuelCounters.Warn("패링 넉백 복구: "+e.Message);Complete(m.actor);}
         }
     }
-    internal static void Complete(GKHLLOOEEFN hero){
+    internal static void Complete(EPLEJJOJJGD hero){
         if(hero==null||!active.TryGetValue(hero.Pointer,out var m))return;
         active.Remove(hero.Pointer);
         // Restore each owner independently, even if one destroyed Unity object throws.
@@ -112,22 +112,22 @@ internal static class CounterMotion
     internal static bool Approach(Fi_Controller fight){
         var hero=Fi_Controller.m_curHero;
         if(hero==null || Fi_Controller.m_cardAfterMove==null ||
-            (hero.GetAttribute().IBLKPJDLABN==FMHEOPMKFJB.MySide&&!Fi_Controller.m_autoBattle) || Fi_Controller.m_isSpecialAttack ||
-            (Fi_Controller.m_curPhase!=Fi_Controller.NHCOMCJKABH.move && Fi_Controller.m_curPhase!=Fi_Controller.NHCOMCJKABH.additionMove)){
+            (hero.GetAttribute().MDCFKOCMANF==KOCEDLMAGHL.MySide&&!Fi_Controller.m_autoBattle) || Fi_Controller.m_isSpecialAttack ||
+            (Fi_Controller.m_curPhase!=Fi_Controller.OFGFLLIJCOO.move && Fi_Controller.m_curPhase!=Fi_Controller.OFGFLLIJCOO.additionMove)){
             watched=IntPtr.Zero;idleSeconds=0;return true;
         }
         if(Owns(hero))return false;
         if(!Application.isFocused||Time.timeScale<=0||Time.unscaledDeltaTime>1 ||
-           UI_BattlePreviewUI.m_isOpen||FICFPEHAJNJ.ODIOKGGBKEI||(FICFPEHAJNJ.GGHHDIFNHOB?.Count??0)>0)return true;
+           UI_BattlePreviewUI.m_isOpen||PHGCCAEHCHB.OGIOBCKDKHO||(PHGCCAEHCHB.KBDEIKAJOOG?.Count??0)>0)return true;
         float distance=Vector3.Distance(hero.GetTransform().position,Fi_Controller.m_moveDes);
-        if(watched!=hero.Pointer||watchedOrder!=fight.m_curOrder||watchedRound!=fight.AHDOJFHBBFJ||watchedCard!=Fi_Controller.m_cardAfterMove.Pointer){watched=hero.Pointer;watchedOrder=fight.m_curOrder;watchedRound=fight.AHDOJFHBBFJ;watchedCard=Fi_Controller.m_cardAfterMove.Pointer;bestDistance=distance;idleSeconds=0;}
+        if(watched!=hero.Pointer||watchedOrder!=fight.m_curOrder||watchedRound!=fight.NNFLBAEGJFN||watchedCard!=Fi_Controller.m_cardAfterMove.Pointer){watched=hero.Pointer;watchedOrder=fight.m_curOrder;watchedRound=fight.NNFLBAEGJFN;watchedCard=Fi_Controller.m_cardAfterMove.Pointer;bestDistance=distance;idleSeconds=0;}
         else if(distance<bestDistance-.10f){bestDistance=distance;idleSeconds=0;}
         else idleSeconds+=Time.unscaledDeltaTime;
         if(idleSeconds<3)return true;
         // Last resort only for a stalled automatic attack approach.
         // Walking normally keeps improving distance and never trips this guard.
         watched=IntPtr.Zero;idleSeconds=0;
-        DuelCounters.StabilityNote($"Blocked automatic approach: actor={hero.Pointer} round={fight.AHDOJFHBBFJ} order={fight.m_curOrder} card={Fi_Controller.m_cardAfterMove?.OJPECMNINNA} distance={distance:F3} displaced={displaced.Contains(hero.Pointer)}");
+        DuelCounters.StabilityNote($"Blocked automatic approach: actor={hero.Pointer} round={fight.NNFLBAEGJFN} order={fight.m_curOrder} card={Fi_Controller.m_cardAfterMove?.GNBJMIDPNMF} distance={distance:F3} displaced={displaced.Contains(hero.Pointer)}");
         // Let the native mover clear its flags too, not just NavMesh's path.
         hero.SetPosition(hero.GetTransform().position,false,false,false);
         ImpactTiming.AbortApproach(fight);return false;

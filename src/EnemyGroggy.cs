@@ -14,7 +14,7 @@ internal static class EnemyGroggy
 #if DuelCounters
     sealed class Enemy {
         internal readonly GroggyMeter meter=new();
-        internal GKHLLOOEEFN fighter;internal NPCCtrl debater;internal IntPtr attr;
+        internal EPLEJJOJJGD fighter;internal NPCCtrl debater;internal IntPtr attr;
         internal bool debate,ending,posed,poseComplete;internal int endRound,endOrder;
         internal Animator animator;internal AnimatorOverrideController controller;
         internal AnimationClip savedClip,clip;internal float speed;internal bool rootMotion;internal AnimatorCullingMode culling;
@@ -27,7 +27,7 @@ internal static class EnemyGroggy
         internal float shownCount=-1;internal int shownThreshold=-1,shownSkips=-1;internal bool shownStunned;
         internal float shownMultiplier=-1,shownScale=-1,shownWidth=-1;
         internal Transform Root=>debate?debater.GetTransform():fighter.GetTransform();
-        internal bool Alive=>debate?debater&&debater.m_debateAttribute.MKEIPLCMANH>0:fighter!=null&&fighter.GetAttribute().MKEIPLCMANH>0;
+        internal bool Alive=>debate?debater&&debater.m_debateAttribute.FPELJCJANGH>0:fighter!=null&&fighter.GetAttribute().FPELJCJANGH>0;
     }
     static readonly Dictionary<(bool,IntPtr),Enemy> enemies=new();
     static readonly List<Enemy> frameEnemies=new();
@@ -46,38 +46,38 @@ internal static class EnemyGroggy
         damageMultiplier=mod.Config.Bind("EnemyGroggy","DamageTakenMultiplier",1.3f,new ConfigDescription("Incoming damage multiplier during groggy. Changes apply to subsequent damage immediately.",new AcceptableValueRange<float>(1f,5f)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller),"SetPhase"),prefix:new HarmonyMethod(typeof(EnemyGroggy),nameof(FightPhase)){priority=Priority.First});
         h.Patch(AccessTools.DeclaredMethod(typeof(De_Controller),"SetPhase"),prefix:new HarmonyMethod(typeof(EnemyGroggy),nameof(DebatePhase)){priority=Priority.First});
-        h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"GOGFJJDCOOF"),prefix:new HarmonyMethod(typeof(EnemyGroggy),nameof(FightDamage)){priority=Priority.Last},postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(FightHit)));
-        h.Patch(AccessTools.DeclaredMethod(typeof(LEDJAIBAAJC),"GOGFJJDCOOF"),prefix:new HarmonyMethod(typeof(EnemyGroggy),nameof(DebateDamage)){priority=Priority.Last},postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(DebateHit)));
-        Panel.Hook(h,typeof(NFIDHHGKMDC),"LEJICHHIEGH",typeof(EnemyGroggy),before:nameof(FighterJoining));
-        Panel.Hook(h,typeof(LEDJAIBAAJC),"LEJICHHIEGH",typeof(EnemyGroggy),before:nameof(DebaterJoining));
+        h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"ABLFMJNHOGL"),prefix:new HarmonyMethod(typeof(EnemyGroggy),nameof(FightDamage)){priority=Priority.Last},postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(FightHit)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(HAJCFDPHNMG),"ABLFMJNHOGL"),prefix:new HarmonyMethod(typeof(EnemyGroggy),nameof(DebateDamage)){priority=Priority.Last},postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(DebateHit)));
+        Panel.Hook(h,typeof(GPHDJKNBMEJ),"KAOFACMKFDJ",typeof(EnemyGroggy),before:nameof(FighterJoining));
+        Panel.Hook(h,typeof(HAJCFDPHNMG),"KAOFACMKFDJ",typeof(EnemyGroggy),before:nameof(DebaterJoining));
         // Native launch checks cannot-dodge BEFORE RNG, then guaranteed-dodge.
         // Override both, including DodgeLimit's final roll, only while groggy.
-        h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"MCMCPMECLJH"),postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(CannotDodge)){priority=Priority.Last,after=new[]{"local.heroesvow.dodgelimit"}});
-        h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"DNMHDJJMIJA"),postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(CannotForceDodge)){priority=Priority.Last,after=new[]{"local.heroesvow.dodgelimit"}});
+        h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"OAMOJMHFGBL"),postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(CannotDodge)){priority=Priority.Last,after=new[]{"local.heroesvow.dodgelimit"}});
+        h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"KPEBHHBEDGD"),postfix:new HarmonyMethod(typeof(EnemyGroggy),nameof(CannotForceDodge)){priority=Priority.Last,after=new[]{"local.heroesvow.dodgelimit"}});
     }
-    static void CannotDodge(NFIDHHGKMDC __instance,ref bool __result){if(IsStunned(false,__instance.Pointer))__result=true;}
-    static void CannotForceDodge(NFIDHHGKMDC __instance,ref bool __result){if(IsStunned(false,__instance.Pointer))__result=false;}
+    static void CannotDodge(GPHDJKNBMEJ __instance,ref bool __result){if(IsStunned(false,__instance.Pointer))__result=true;}
+    static void CannotForceDodge(GPHDJKNBMEJ __instance,ref bool __result){if(IsStunned(false,__instance.Pointer))__result=false;}
     internal static void Settings(){
         Panel.Switch("적 그로기 · 1턴 휴식 · 적의 공격 명중 시 누적 -1",enabled);
         Panel.Slider("그로기 발동 누적량 (단타 1 / 연타 타당 0.25)",threshold,1,50,1);
         Panel.Slider("그로기 중 받는 피해 배율",damageMultiplier,1,5,.1f);
     }
     static void Forget(bool debate,IntPtr id){if(enemies.Remove((debate,id),out var e))Dispose(e);}
-    static void FighterJoining(NFIDHHGKMDC __instance){Forget(false,__instance.Pointer);ParryRecovery.Forget(false,__instance.Pointer);}
-    static void DebaterJoining(LEDJAIBAAJC __instance){Forget(true,__instance.Pointer);ParryRecovery.Forget(true,__instance.Pointer);}
+    static void FighterJoining(GPHDJKNBMEJ __instance){Forget(false,__instance.Pointer);ParryRecovery.Forget(false,__instance.Pointer);}
+    static void DebaterJoining(HAJCFDPHNMG __instance){Forget(true,__instance.Pointer);ParryRecovery.Forget(true,__instance.Pointer);}
     internal static void Record(ImpactTiming.Attack a,PerHitParry.Step step=null){
         if(enabled?.Value!=true||a==null||!a.Valid()||!PlayerBattleRules.ManualCombat(a.debate))return;
         bool counted=step==null?a.groggyCounted:step.groggyCounted;
         if(counted)return;
         var attr=a.debate?a.debater?.m_debateAttribute?.Pointer:a.fighter?.GetAttribute()?.Pointer;
-        var side=a.debate?a.debater.m_debateAttribute.IBLKPJDLABN:a.fighter.GetAttribute().IBLKPJDLABN;
-        if(attr==null||side!=FMHEOPMKFJB.Enemy)return;
+        var side=a.debate?a.debater.m_debateAttribute.MDCFKOCMANF:a.fighter.GetAttribute().MDCFKOCMANF;
+        if(attr==null||side!=KOCEDLMAGHL.Enemy)return;
         var e=Get(a.debate,attr.Value,a.fighter,a.debater);
         bool began=e.meter.RecordAttack(ref counted,a.round,a.order,Threshold,PerHitParry.GroggyCombo(a));
         if(step==null)a.groggyCounted=counted;else step.groggyCounted=counted;
         if(began){e.nextBuffClean=0;e.poseComplete=false;e.ending=false;DuelCounters.StabilityNote($"groggy begin enemy={attr} debate={a.debate} round={a.round} order={a.order} skips=1 threshold={Threshold} damage={DamageMultiplier:F1}");}
     }
-    static Enemy Get(bool debate,IntPtr attr,GKHLLOOEEFN fighter,NPCCtrl debater){
+    static Enemy Get(bool debate,IntPtr attr,EPLEJJOJJGD fighter,NPCCtrl debater){
         if(!enemies.TryGetValue((debate,attr),out var e))enemies[(debate,attr)]=e=new Enemy{debate=debate,attr=attr,fighter=fighter,debater=debater};
         return e;
     }
@@ -87,43 +87,43 @@ internal static class EnemyGroggy
         if(!skip){e.ending=false;e.poseComplete=true;if(e.stunBadge)e.stunBadge.SetActive(false);ReleasePose(e);DuelCounters.StabilityNote($"groggy recovered enemy={attr} round={round} order={order} damage=1.0 count=0");}
         return skip;
     }
-    static void FightPhase(Fi_Controller __instance,ref Fi_Controller.NHCOMCJKABH __0){
-        if(Fi_Controller.m_isSpecialAttack||!Fi_Controller.m_isInBattle||Fi_Controller.m_isEnd||__0==Fi_Controller.NHCOMCJKABH.end)return;
+    static void FightPhase(Fi_Controller __instance,ref Fi_Controller.OFGFLLIJCOO __0){
+        if(Fi_Controller.m_isSpecialAttack||!Fi_Controller.m_isInBattle||Fi_Controller.m_isEnd||__0==Fi_Controller.OFGFLLIJCOO.end)return;
         var actor=Fi_Controller.m_curHero;if(actor==null)return;
         // Native SetRoundAndHero requests begin after selecting the next actor.
-        bool entry=__0==Fi_Controller.NHCOMCJKABH.begin||__0==Fi_Controller.NHCOMCJKABH.draw||__0==Fi_Controller.NHCOMCJKABH.play;
+        bool entry=__0==Fi_Controller.OFGFLLIJCOO.begin||__0==Fi_Controller.OFGFLLIJCOO.draw||__0==Fi_Controller.OFGFLLIJCOO.play;
         // Recovery/automatic-mode paths may re-enter draw/play without begin.
         // Use the same turn key in every entry path, so repeated phase callbacks
         // cannot consume multiple skipped turns or leave the multiplier latched.
         if(entry&&!Fi_Controller.m_isLaunchingAttack&&!PerHitParry.PendingSettlement(ImpactTiming.Current(false))&&
-            Skip(false,actor.GetAttribute().Pointer,__instance.AHDOJFHBBFJ,__instance.m_curOrder))__0=Fi_Controller.NHCOMCJKABH.end;
+            Skip(false,actor.GetAttribute().Pointer,__instance.NNFLBAEGJFN,__instance.m_curOrder))__0=Fi_Controller.OFGFLLIJCOO.end;
     }
-    static void DebatePhase(De_Controller __instance,ref De_Controller.MOLBMLDLJEP __0){
+    static void DebatePhase(De_Controller __instance,ref De_Controller.EBHGAEMBIJD __0){
         if(!De_Controller.m_isInDebate||__instance.m_isEnd)return;
         var actor=De_Controller.m_curHero;if(!actor)return;
         // Debate selects directly into draw; repeated begin/draw calls share key.
-        if((__0==De_Controller.MOLBMLDLJEP.begin||__0==De_Controller.MOLBMLDLJEP.draw||__0==De_Controller.MOLBMLDLJEP.play)&&
+        if((__0==De_Controller.EBHGAEMBIJD.begin||__0==De_Controller.EBHGAEMBIJD.draw||__0==De_Controller.EBHGAEMBIJD.play)&&
             !De_Controller.m_isLaunchingAttack&&!PerHitParry.PendingSettlement(ImpactTiming.Current(true))&&
-            Skip(true,actor.m_debateAttribute.Pointer,__instance.m_curRound,__instance.m_curOrder))__0=De_Controller.MOLBMLDLJEP.end;
+            Skip(true,actor.m_debateAttribute.Pointer,__instance.m_curRound,__instance.m_curOrder))__0=De_Controller.EBHGAEMBIJD.end;
     }
     struct HitState {internal Enemy victim,attacker;internal int hp;internal ImpactTiming.Attack attack;internal PerHitParry.Step step;}
-    static HitState Capture(bool debate,IntPtr victim,FMHEOPMKFJB side,int hp,ref int damage){
+    static HitState Capture(bool debate,IntPtr victim,KOCEDLMAGHL side,int hp,ref int damage){
         if(enabled?.Value!=true||damage<=0)return default;
         var state=new HitState{hp=hp};
-        if(side==FMHEOPMKFJB.Enemy&&enemies.TryGetValue((debate,victim),out var target)){
+        if(side==KOCEDLMAGHL.Enemy&&enemies.TryGetValue((debate,victim),out var target)){
             state.victim=target;damage=target.meter.Damage(damage,DamageMultiplier);
         }
-        if(side!=FMHEOPMKFJB.MySide&&side!=FMHEOPMKFJB.Ally)return state;
+        if(side!=KOCEDLMAGHL.MySide&&side!=KOCEDLMAGHL.Ally)return state;
         var a=PerHitParry.DamageOwner;
         if(a==null||a.debate!=debate||!a.Valid()||!PlayerBattleRules.ManualCombat(debate))return state;
         var id=debate?a.debater?.m_debateAttribute?.Pointer:a.fighter?.GetAttribute()?.Pointer;
         if(id==null)return state;
-        var attackerSide=debate?a.debater.m_debateAttribute.IBLKPJDLABN:a.fighter.GetAttribute().IBLKPJDLABN;
-        if(attackerSide!=FMHEOPMKFJB.Enemy||!enemies.TryGetValue((debate,id.Value),out var attacker))return state;
+        var attackerSide=debate?a.debater.m_debateAttribute.MDCFKOCMANF:a.fighter.GetAttribute().MDCFKOCMANF;
+        if(attackerSide!=KOCEDLMAGHL.Enemy||!enemies.TryGetValue((debate,id.Value),out var attacker))return state;
         state.attacker=attacker;state.attack=a;state.step=PerHitParry.running?.step;return state;
     }
-    static void FightDamage(NFIDHHGKMDC __instance,ref int __0,out HitState __state)=>__state=Capture(false,__instance.Pointer,__instance.IBLKPJDLABN,__instance.MKEIPLCMANH,ref __0);
-    static void DebateDamage(LEDJAIBAAJC __instance,ref int __0,out HitState __state)=>__state=Capture(true,__instance.Pointer,__instance.IBLKPJDLABN,__instance.MKEIPLCMANH,ref __0);
+    static void FightDamage(GPHDJKNBMEJ __instance,ref int __0,out HitState __state)=>__state=Capture(false,__instance.Pointer,__instance.MDCFKOCMANF,__instance.FPELJCJANGH,ref __0);
+    static void DebateDamage(HAJCFDPHNMG __instance,ref int __0,out HitState __state)=>__state=Capture(true,__instance.Pointer,__instance.MDCFKOCMANF,__instance.FPELJCJANGH,ref __0);
     static void Hit(HitState state,int after){
         if(state.hp<=after)return;
         // Incoming damage must not release the ongoing groggy presentation or drain
@@ -135,15 +135,15 @@ internal static class EnemyGroggy
         else{if(state.attack.groggyRelieved)return;state.attack.groggyRelieved=true;}
         state.attacker.meter.Hit(state.hp,after);
     }
-    static void FightHit(NFIDHHGKMDC __instance,HitState __state)=>Hit(__state,__instance.MKEIPLCMANH);
-    static void DebateHit(LEDJAIBAAJC __instance,HitState __state)=>Hit(__state,__instance.MKEIPLCMANH);
+    static void FightHit(GPHDJKNBMEJ __instance,HitState __state)=>Hit(__state,__instance.FPELJCJANGH);
+    static void DebateHit(HAJCFDPHNMG __instance,HitState __state)=>Hit(__state,__instance.FPELJCJANGH);
     // Battle flags and actors exist before the loading curtain disappears.
     // The independent overlay must follow the actual foreground battle UI.
     static bool PresentationReady(bool debate){
         if(UI_LoadUI.m_isLoading||!Panel.InputAllowed||Time.timeScale<=0||BattleModal.Visible)return false;
         if(debate){
             if(!De_Controller.m_isInDebate||De_Controller.m_isQuiting)return false;
-            var f=De_Controller.EBACHLGLNGD;return f&&!f.m_isEnd;}
+            var f=De_Controller.LLKIMGGKPLM;return f&&!f.m_isEnd;}
         // The controller's battle UI can be inactive while native per-actor HUDs
         // are visible. Bind to those HUDs, not the card/selection panel's lifetime.
         return Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd;
@@ -175,13 +175,13 @@ internal static class EnemyGroggy
             if(acting&&launching)continue;
             // Wait for authored attack/late damage to finish before touching pose
             // or requesting native end; never abort an in-flight damage iterator.
-            if(e.debate){var f=De_Controller.EBACHLGLNGD;if(!f||f.m_isEnd)continue;
-                if(De_Controller.m_curHero?.m_debateAttribute?.Pointer==e.attr&&De_Controller.m_curPhase!=De_Controller.MOLBMLDLJEP.end&&(!e.ending||e.endRound!=f.m_curRound||e.endOrder!=f.m_curOrder)){
-                    e.ending=true;e.endRound=f.m_curRound;e.endOrder=f.m_curOrder;f.SetPhase(De_Controller.MOLBMLDLJEP.end,13);
+            if(e.debate){var f=De_Controller.LLKIMGGKPLM;if(!f||f.m_isEnd)continue;
+                if(De_Controller.m_curHero?.m_debateAttribute?.Pointer==e.attr&&De_Controller.m_curPhase!=De_Controller.EBHGAEMBIJD.end&&(!e.ending||e.endRound!=f.m_curRound||e.endOrder!=f.m_curOrder)){
+                    e.ending=true;e.endRound=f.m_curRound;e.endOrder=f.m_curOrder;f.SetPhase(De_Controller.EBHGAEMBIJD.end,13);
                 }
-            }else{var f=Fi_Controller.EBACHLGLNGD;if(!f||Fi_Controller.m_isEnd)continue;
-                if(Fi_Controller.m_curHero?.GetAttribute()?.Pointer==e.attr&&Fi_Controller.m_curPhase!=Fi_Controller.NHCOMCJKABH.end&&TurnHandoff.BattleReady(f)&&(!e.ending||e.endRound!=f.AHDOJFHBBFJ||e.endOrder!=f.m_curOrder)){
-                    e.ending=true;e.endRound=f.AHDOJFHBBFJ;e.endOrder=f.m_curOrder;f.SetPhase(Fi_Controller.NHCOMCJKABH.end,300,true);
+            }else{var f=Fi_Controller.LLKIMGGKPLM;if(!f||Fi_Controller.m_isEnd)continue;
+                if(Fi_Controller.m_curHero?.GetAttribute()?.Pointer==e.attr&&Fi_Controller.m_curPhase!=Fi_Controller.OFGFLLIJCOO.end&&TurnHandoff.BattleReady(f)&&(!e.ending||e.endRound!=f.NNFLBAEGJFN||e.endOrder!=f.m_curOrder)){
+                    e.ending=true;e.endRound=f.NNFLBAEGJFN;e.endOrder=f.m_curOrder;f.SetPhase(Fi_Controller.OFGFLLIJCOO.end,300,true);
                 }
             }
             // SetPhase may synchronously complete a turn and recover the unit.
@@ -259,7 +259,7 @@ internal static class EnemyGroggy
         if(Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd&&PlayerBattleRules.ManualCombat(false)&&Fi_Controller.m_listHero!=null)
             foreach(var actor in Fi_Controller.m_listHero)try{
                 var attr=actor?.GetAttribute();
-                if(attr==null||attr.IBLKPJDLABN!=FMHEOPMKFJB.Enemy||attr.MKEIPLCMANH<=0)continue;
+                if(attr==null||attr.MDCFKOCMANF!=KOCEDLMAGHL.Enemy||attr.FPELJCJANGH<=0)continue;
                 var e=Get(false,attr.Pointer,actor,null);var hud=actor.GetHUD();
                 if(!hud||hud.m_battleUnit?.Pointer!=actor.Pointer){BindBar(e,null,null,null);continue;}
                 BindBar(e,HealthTrack(hud.m_followingHpSlider,hud.m_healthImage),hud.m_rectTransform?hud.m_rectTransform:hud.GetComponent<RectTransform>(),hud.m_healthImage);
@@ -267,7 +267,7 @@ internal static class EnemyGroggy
         if(De_Controller.m_isInDebate&&PlayerBattleRules.ManualCombat(true)&&De_Controller.m_listHero!=null)
             foreach(var actor in De_Controller.m_listHero)try{
                 var attr=actor?.m_debateAttribute;
-                if(attr==null||attr.IBLKPJDLABN!=FMHEOPMKFJB.Enemy||attr.MKEIPLCMANH<=0)continue;
+                if(attr==null||attr.MDCFKOCMANF!=KOCEDLMAGHL.Enemy||attr.FPELJCJANGH<=0)continue;
                 var e=Get(true,attr.Pointer,null,actor);var hud=actor.m_hudDebate;
                 if(!hud||hud.m_npcCtrl?.Pointer!=actor.Pointer){BindBar(e,null,null,null);continue;}
                 BindBar(e,HealthTrack(hud.m_sliderHp,hud.m_imageDebateHP),hud.GetComponent<RectTransform>(),hud.m_imageDebateHP);
@@ -380,4 +380,3 @@ internal static class EnemyGroggy
     internal static void Reset(){}
 #endif
 }
-

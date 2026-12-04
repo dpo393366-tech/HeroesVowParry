@@ -11,7 +11,7 @@ internal static class CombatCost{
     internal static void Install(HarmonyLib.Harmony h){
         foreach(var type in new[]{typeof(Fi_Controller),typeof(De_Controller)})
             h.Patch(HarmonyLib.AccessTools.DeclaredMethod(type,"Update"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatCost),nameof(NativeBegin)){priority=HarmonyLib.Priority.First},finalizer:new HarmonyLib.HarmonyMethod(typeof(CombatCost),nameof(NativeEnd)){priority=HarmonyLib.Priority.Last});
-        h.Patch(HarmonyLib.AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"GOCFBMPJJKE"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatCost),nameof(NativeBegin)){priority=HarmonyLib.Priority.First},finalizer:new HarmonyLib.HarmonyMethod(typeof(CombatCost),nameof(DecisionEnd)){priority=HarmonyLib.Priority.Last});
+        h.Patch(HarmonyLib.AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"NPIAOPJOLPM"),prefix:new HarmonyLib.HarmonyMethod(typeof(CombatCost),nameof(NativeBegin)){priority=HarmonyLib.Priority.First},finalizer:new HarmonyLib.HarmonyMethod(typeof(CombatCost),nameof(DecisionEnd)){priority=HarmonyLib.Priority.Last});
     }
     static void NativeBegin(out long __state)=>__state=Start();
     static Exception NativeEnd(long __state,Exception __exception){if(__state!=0)End(3,__state);return __exception;}

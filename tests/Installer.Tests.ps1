@@ -9,12 +9,15 @@ foreach($d in 'BepInEx/core','BepInEx/plugins/Other','BepInEx/config','ThreeKing
 foreach($n in 'ThreeKingdom.exe','winhttp.dll','doorstop_config.ini','BepInEx/core/BepInEx.Unity.IL2CPP.dll','BepInEx/core/0Harmony.dll','BepInEx/core/Il2CppInterop.Runtime.dll'){[IO.File]::WriteAllText((Join-Path $game $n),'other-version-preserve')}
 [IO.File]::WriteAllText((Join-Path $game 'BepInEx/plugins/Other/Other.dll'),'unrelated-preserve')
 foreach($n in 'local.heroesvow.counters.cfg','local.heroesvow.dodgelimit.cfg','BepInEx.cfg'){[IO.File]::WriteAllText((Join-Path $game ('BepInEx/config/'+$n)),'user-settings')}
-[IO.File]::WriteAllText((Join-Path $game 'ThreeKingdom_Data/il2cpp_data/Metadata/global-metadata.dat'),'different-game-update')
+[IO.File]::WriteAllText((Join-Path $game 'ThreeKingdom_Data/il2cpp_data/Metadata/global-metadata.dat'),("different-game-update`0FDJBDOAONLG`0PINJNOCABLN`0BKHCODLOGPI`0"))
 $m=Get-Content "$package/manifest.json" -Raw|ConvertFrom-Json
 function Get-Process { @() }
 $count=0
 function Assert($ok,$message){if(!$ok){throw $message};$script:count++}
-function Run($action){& "$package/Setup.ps1" -GameDir $game -Action $action|Out-Null}
+function Run($action){
+$meta=Join-Path $game 'ThreeKingdom_Data/il2cpp_data/Metadata/global-metadata.dat'
+if(!(Test-Path -LiteralPath $meta)){[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($meta))|Out-Null;[IO.File]::WriteAllText($meta,"fixture`0FDJBDOAONLG`0PINJNOCABLN`0BKHCODLOGPI`0")}
+& "$package/Setup.ps1" -GameDir $game -Action $action|Out-Null}
 function MustFail($action){$failed=$false;try{Run $action}catch{$failed=$true};Assert $failed 'Expected failure'}
 $dest=Join-Path $game 'BepInEx/plugins/DuelCounters/DuelCounters.dll'
 $dodge=Join-Path $game 'BepInEx/plugins/DodgeLimit/DodgeLimit.dll'

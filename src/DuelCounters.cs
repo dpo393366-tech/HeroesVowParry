@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using BepInEx;
@@ -10,7 +10,7 @@ using UnityEngine;
 using NativeRoutine=Il2CppSystem.Collections.IEnumerator;
 namespace Vow.Counters;
 
-[BepInPlugin("local.heroesvow.counters","Heroes Vow Parry","2.0.1")]
+[BepInPlugin("local.heroesvow.counters","Heroes Vow Parry","2.0.2")]
 public sealed class DuelCounters : BasePlugin
 {
     static DuelCounters mod;
@@ -54,7 +54,7 @@ public sealed class DuelCounters : BasePlugin
         // Keep recoveries available even when the user's general BepInEx log is off.
         try{
             string path=System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath,"DuelCounters-stability.log");
-            
+
             CombatLog.Write(path,524288,DateTime.Now.ToString("s")+" "+text+Environment.NewLine);
         }catch{/* Logging must never block combat recovery. */}
 #endif
@@ -66,20 +66,20 @@ public sealed class DuelCounters : BasePlugin
         if(Fi_Controller.m_isInBattle && !Fi_Controller.m_isEnd && Fi_Controller.m_isLaunchingAttack){
             var a=ImpactTiming.Current(false);var actor=a?.fighter??Fi_Controller.m_curHero;
             var card=a?.fightCard??Fi_Controller.m_curCard;
-            if(actor==null || actor.GetAttribute().IBLKPJDLABN!=FMHEOPMKFJB.Enemy ||
-               card==null || card.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack ||
+            if(actor==null || actor.GetAttribute().MDCFKOCMANF!=KOCEDLMAGHL.Enemy ||
+               card==null || card.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack ||
                (a!=null && (!a.Valid()||(a.started&&!PerStrike)||a.cancelled)))return null;
             var targets=Fi_Controller.m_listTargetHero;if(targets==null)return null;
-            foreach(var target in targets)if(target!=null && PlayerBattleRules.Manual(false,target.GetHero(),target.GetAttribute().IBLKPJDLABN) && Opposed(FMHEOPMKFJB.Enemy,target.GetAttribute().IBLKPJDLABN))
+            foreach(var target in targets)if(target!=null && PlayerBattleRules.Manual(false,target.GetHero(),target.GetAttribute().MDCFKOCMANF) && Opposed(KOCEDLMAGHL.Enemy,target.GetAttribute().MDCFKOCMANF))
                 return ()=>CounterEffects.Guard(target);
         }else if(De_Controller.m_isInDebate && De_Controller.m_isLaunchingAttack){
-            var debate=De_Controller.EBACHLGLNGD;var a=ImpactTiming.Current(true);var actor=a?.debater??De_Controller.m_curHero;
+            var debate=De_Controller.LLKIMGGKPLM;var a=ImpactTiming.Current(true);var actor=a?.debater??De_Controller.m_curHero;
             var card=a?.debateCard??De_Controller.m_curCard;
-            if(!debate || debate.m_isEnd || !actor || actor.m_debateAttribute.IBLKPJDLABN!=FMHEOPMKFJB.Enemy ||
-               card==null || card.HFBAJIGHOAF!=MMGEDKCCMHH.GANKBONOKGD.Attack ||
+            if(!debate || debate.m_isEnd || !actor || actor.m_debateAttribute.MDCFKOCMANF!=KOCEDLMAGHL.Enemy ||
+               card==null || card.DEDODPGACMI!=ALGDCHJGFKH.AHJCNIDMBBP.Attack ||
                (a!=null && (!a.Valid()||(a.started&&!PerStrike)||a.cancelled)))return null;
             var targets=debate.m_listTarget;if(targets==null)return null;
-            foreach(var target in targets)if(target && PlayerBattleRules.Manual(true,target.GetHero(),target.m_debateAttribute.IBLKPJDLABN) && Opposed(FMHEOPMKFJB.Enemy,target.m_debateAttribute.IBLKPJDLABN))
+            foreach(var target in targets)if(target && PlayerBattleRules.Manual(true,target.GetHero(),target.m_debateAttribute.MDCFKOCMANF) && Opposed(KOCEDLMAGHL.Enemy,target.m_debateAttribute.MDCFKOCMANF))
                 return ()=>CounterEffects.Rebut(target);
         }
         return null;
@@ -189,7 +189,7 @@ public sealed class DuelCounters : BasePlugin
             CardLatency.Install(h);CombatCost.Install(h);
 #endif
             ModControl.Initialize(this,h);
-            StabilityNote("Loaded standalone Parry 2.0.1 (editor-compatible pacing, native draw restored): parry, groggy, timing, effects and combat recovery. Native sequential martial/debate; configured enemy attack/turn multipliers; no companion limit override. Aggregate damage still settles at native final contact.");
+            StabilityNote("Loaded standalone Parry 2.0.2 (editor-compatible pacing, native draw restored): parry, groggy, timing, effects and combat recovery. Native sequential martial/debate; configured enemy attack/turn multipliers; no companion limit override. Aggregate damage still settles at native final contact.");
         }catch(Exception ex){h.UnpatchSelf();Warn("패링 초기화 중단: "+ex);ModControl.InitializeUnavailable(this,ex);}
     }
     static void Settings()=>StandaloneSettings.Draw();
@@ -204,7 +204,7 @@ public sealed class DuelCounters : BasePlugin
     static void SetFast(bool debate,bool value){
         if(debate){
             De_DebateCtrlUI.m_isAccelerate=value;
-            if(De_DebateCtrlUI.m_debateCtrl)De_DebateCtrlUI.m_debateCtrl.DJFHAHDMADH();
+            if(De_DebateCtrlUI.m_debateCtrl)De_DebateCtrlUI.m_debateCtrl.NCJMDEOFKEL();
         }else{
             Fi_BattleCtrlUI.m_isAccelerate=value;
             if(Fi_BattleCtrlUI.m_battleFieldCtrl)Fi_BattleCtrlUI.m_battleFieldCtrl.RefreshAccelerate();
@@ -226,68 +226,68 @@ public sealed class DuelCounters : BasePlugin
             if(debate)De_Controller.m_isLaunchingAttack=locked;else Fi_Controller.m_isLaunchingAttack=locked;
         };
     }
-    internal static bool Opposed(FMHEOPMKFJB a,FMHEOPMKFJB b){
-        return a!=FMHEOPMKFJB.Neutral && b!=FMHEOPMKFJB.Neutral && (a==FMHEOPMKFJB.Enemy)!=(b==FMHEOPMKFJB.Enemy);
+    internal static bool Opposed(KOCEDLMAGHL a,KOCEDLMAGHL b){
+        return a!=KOCEDLMAGHL.Neutral && b!=KOCEDLMAGHL.Neutral && (a==KOCEDLMAGHL.Enemy)!=(b==KOCEDLMAGHL.Enemy);
     }
-    static float Souls(CLAGKDECFID h){
-        var points=h?.LMPMNLLGOEC?.GKAPBPDPDJI;
+    static float Souls(COAEICEFHJA h){
+        var points=h?.AMPFPDCFKML?.ILJFHKOMGJA;
         if(points==null||points.Length<3)return 0;
         return (float)points[0]+points[1]+points[2];
     }
     internal static float NeutralAutoPercent=>baseline.Value;
     internal static float EnemyAutoCeiling=>enemyCeiling.Value;
     static float Relative(float a,float b)=> (a-b)/Mathf.Max(1,a+b);
-    static float Odds(float atk,float def,float aSoul,float dSoul,CLAGKDECFID defender)=>Mathf.Clamp(baseline.Value+60*(.6f*Relative(def,atk)+.4f*Relative(dSoul,aSoul)),0,Mathf.Clamp(IsPlayer(defender)?playerCeiling.Value:allyCeiling.Value,0,100))*.01f;
-    static float Stat(CLAGKDECFID h,int primary,int will)=>.5f*primary+.25f*(h?.GGOIKBIJNCJ()??primary)+.25f*will;
-    internal static bool IsPlayer(CLAGKDECFID h)=>h!=null && h.OJPECMNINNA==NEINKOOBJIH.POMNMBGDDIN?.OJPECMNINNA;
+    static float Odds(float atk,float def,float aSoul,float dSoul,COAEICEFHJA defender)=>Mathf.Clamp(baseline.Value+60*(.6f*Relative(def,atk)+.4f*Relative(dSoul,aSoul)),0,Mathf.Clamp(IsPlayer(defender)?playerCeiling.Value:allyCeiling.Value,0,100))*.01f;
+    static float Stat(COAEICEFHJA h,int primary,int will)=>.5f*primary+.25f*(h?.OELHLPGOJDB()??primary)+.25f*will;
+    internal static bool IsPlayer(COAEICEFHJA h)=>h!=null && h.GNBJMIDPNMF==FDJBDOAONLG.MLPIBOOODNN?.GNBJMIDPNMF;
     internal static void Fight(Fi_Controller __instance,ref NativeRoutine __result){
         try{
             var action=ImpactTiming.Current(false);var actor=action?.fighter??Fi_Controller.m_curHero;var card=action?.fightCard??Fi_Controller.m_curCard;var targets=Fi_Controller.m_listTargetHero;
-            if(!__instance||actor==null||card==null||targets==null||card.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack)return;
-            var h=actor.GetHero();var side=actor.GetAttribute().IBLKPJDLABN;float best=-1;
-            GKHLLOOEEFN victim=null;bool manual=false,knockback=false;
+            if(!__instance||actor==null||card==null||targets==null||card.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack)return;
+            var h=actor.GetHero();var side=actor.GetAttribute().MDCFKOCMANF;float best=-1;
+            EPLEJJOJJGD victim=null;bool manual=false,knockback=false;
             foreach(var t in targets){
-                if(t==null||EnemyGroggy.IsStunned(false,t.GetAttribute().Pointer)||!Opposed(side,t.GetAttribute().IBLKPJDLABN))continue;
-                var dh=t.GetHero();float chance=t.GetAttribute().IBLKPJDLABN==FMHEOPMKFJB.Enemy?StrengthPressure.EnemyOdds(false,actor.GetAttribute().Pointer,t.GetAttribute().Pointer):Odds(Stat(h,actor.GetForce(),actor.GetWill()),Stat(dh,t.GetForce(),t.GetWill()),Souls(h),Souls(dh),dh);
-                manual=PlayerBattleRules.Manual(false,dh,t.GetAttribute().IBLKPJDLABN);
+                if(t==null||EnemyGroggy.IsStunned(false,t.GetAttribute().Pointer)||!Opposed(side,t.GetAttribute().MDCFKOCMANF))continue;
+                var dh=t.GetHero();float chance=t.GetAttribute().MDCFKOCMANF==KOCEDLMAGHL.Enemy?StrengthPressure.EnemyOdds(false,actor.GetAttribute().Pointer,t.GetAttribute().Pointer):Odds(Stat(h,actor.GetForce(),actor.GetWill()),Stat(dh,t.GetForce(),t.GetWill()),Souls(h),Souls(dh),dh);
+                manual=PlayerBattleRules.Manual(false,dh,t.GetAttribute().MDCFKOCMANF);
                 if(manual||chance>best){victim=t;best=chance;}if(manual)break;
             }
             if(victim==null)return;
             int order=__instance.m_curOrder;
             var original=__result;
-            __result=ImpactTiming.Safe(Intercept(__result,manual,PlayerBattleRules.AutoRoll(false,victim.GetHero()),false,best,side==FMHEOPMKFJB.Enemy,()=>new CounterGlow(actor.GetTransform(),actor.GetListRenderer(),actor.GetHighlighter(),ParryVisuals.Cost(action)),()=>CounterEffects.Guard(victim),"패링",()=>__instance && !Fi_Controller.m_isEnd && actor.Pointer==Fi_Controller.m_curHero?.Pointer && order==__instance.m_curOrder && (action==null || action.Valid()) && (!manual || Fi_Controller.m_listTargetHero?.Contains(victim)==true),
-                ()=>{Effect(()=>ParryVisuals.Success(action,victim.GetAttribute().Pointer,victim,null));EnemyGroggy.Record(action);ImpactTiming.Cancel(false,true);knockback=ParryStagger.Record(__instance.Pointer,__instance.AHDOJFHBBFJ,order,actor.Pointer);actor.GetAttribute().EFDDHIBLEHF?.Remove(card);if(recoverHalfAP.Value)Effect(()=>ParryRecovery.FightAP(victim));CombatTrace.Event("parry success; HP/MP recovery removed");},
+            __result=ImpactTiming.Safe(Intercept(__result,manual,PlayerBattleRules.AutoRoll(false,victim.GetHero()),false,best,side==KOCEDLMAGHL.Enemy,()=>new CounterGlow(actor.GetTransform(),actor.GetListRenderer(),actor.GetHighlighter(),ParryVisuals.Cost(action)),()=>CounterEffects.Guard(victim),"패링",()=>__instance && !Fi_Controller.m_isEnd && actor.Pointer==Fi_Controller.m_curHero?.Pointer && order==__instance.m_curOrder && (action==null || action.Valid()) && (!manual || Fi_Controller.m_listTargetHero?.Contains(victim)==true),
+                ()=>{Effect(()=>ParryVisuals.Success(action,victim.GetAttribute().Pointer,victim,null));EnemyGroggy.Record(action);ImpactTiming.Cancel(false,true);knockback=ParryStagger.Record(__instance.Pointer,__instance.NNFLBAEGJFN,order,actor.Pointer);actor.GetAttribute().GKIDNFBPHAF?.Remove(card);if(recoverHalfAP.Value)Effect(()=>ParryRecovery.FightAP(victim));CombatTrace.Event("parry success; HP/MP recovery removed");},
                 ()=>{if(action!=null)ImpactTiming.Finish(false);else ImpactTiming.ResumeFight(__instance);},
                 ()=>{var icons=Fi_TopIcon.m_listTopIcon;if(icons!=null)foreach(var icon in icons)
                         if(icon && icon.m_npcCtrl?.Pointer==victim.Pointer){icon.ShowDamage(0);break;}
-                    if(knockback)CounterEffects.Recoil(__instance,actor,victim);return knockback;},defenderSide:victim.GetAttribute().IBLKPJDLABN),original,action).WrapToIl2Cpp();
+                    if(knockback)CounterEffects.Recoil(__instance,actor,victim);return knockback;},defenderSide:victim.GetAttribute().MDCFKOCMANF),original,action).WrapToIl2Cpp();
         }catch(Exception e){mod.Log.LogWarning(e);}
     }
     internal static void Debate(De_Controller __instance,ref NativeRoutine __result){
         try{
             var action=ImpactTiming.Current(true);var actor=action?.debater??De_Controller.m_curHero;var card=action?.debateCard??De_Controller.m_curCard;var targets=__instance.m_listTarget;
-            if(!__instance||!actor||card==null||targets==null||card.HFBAJIGHOAF!=MMGEDKCCMHH.GANKBONOKGD.Attack)return;
-            var h=actor.GetHero();var side=actor.m_debateAttribute.IBLKPJDLABN;float best=-1;NPCCtrl victim=null;bool manual=false;
+            if(!__instance||!actor||card==null||targets==null||card.DEDODPGACMI!=ALGDCHJGFKH.AHJCNIDMBBP.Attack)return;
+            var h=actor.GetHero();var side=actor.m_debateAttribute.MDCFKOCMANF;float best=-1;NPCCtrl victim=null;bool manual=false;
             foreach(var t in targets){
-                if(!t||EnemyGroggy.IsStunned(true,t.m_debateAttribute.Pointer)||!Opposed(side,t.m_debateAttribute.IBLKPJDLABN))continue;
-                var dh=t.GetHero();float chance=t.m_debateAttribute.IBLKPJDLABN==FMHEOPMKFJB.Enemy?StrengthPressure.EnemyOdds(true,actor.m_debateAttribute.Pointer,t.m_debateAttribute.Pointer):Odds(Stat(h,actor.GetWise(),actor.GetWill()),Stat(dh,t.GetWise(),t.GetWill()),Souls(h),Souls(dh),dh);
-                manual=PlayerBattleRules.Manual(true,dh,t.m_debateAttribute.IBLKPJDLABN);
+                if(!t||EnemyGroggy.IsStunned(true,t.m_debateAttribute.Pointer)||!Opposed(side,t.m_debateAttribute.MDCFKOCMANF))continue;
+                var dh=t.GetHero();float chance=t.m_debateAttribute.MDCFKOCMANF==KOCEDLMAGHL.Enemy?StrengthPressure.EnemyOdds(true,actor.m_debateAttribute.Pointer,t.m_debateAttribute.Pointer):Odds(Stat(h,actor.GetWise(),actor.GetWill()),Stat(dh,t.GetWise(),t.GetWill()),Souls(h),Souls(dh),dh);
+                manual=PlayerBattleRules.Manual(true,dh,t.m_debateAttribute.MDCFKOCMANF);
                 if(manual||chance>best){victim=t;best=chance;}if(manual)break;
             }
             if(!victim)return;
             int order=__instance.m_curOrder;
             var original=__result;
-            __result=ImpactTiming.Safe(Intercept(__result,manual,PlayerBattleRules.AutoRoll(true,victim.GetHero()),true,best,side==FMHEOPMKFJB.Enemy,()=>new CounterGlow(actor.GetTransform(),actor.GetListRenderer(),actor.GetHighlighter(),ParryVisuals.Cost(action)),()=>CounterEffects.Rebut(victim),"반박",()=>__instance && !__instance.m_isEnd && actor==De_Controller.m_curHero && order==__instance.m_curOrder && (action==null || action.Valid()) && (!manual || __instance.m_listTarget?.Contains(victim)==true),
-                ()=>{Effect(()=>ParryVisuals.Success(action,victim.m_debateAttribute.Pointer,null,victim));EnemyGroggy.Record(action);ImpactTiming.Cancel(true,true);actor.m_debateAttribute.EFDDHIBLEHF?.Remove(card);if(recoverHalfAP.Value)Effect(()=>ParryRecovery.DebateAP(victim));},
+            __result=ImpactTiming.Safe(Intercept(__result,manual,PlayerBattleRules.AutoRoll(true,victim.GetHero()),true,best,side==KOCEDLMAGHL.Enemy,()=>new CounterGlow(actor.GetTransform(),actor.GetListRenderer(),actor.GetHighlighter(),ParryVisuals.Cost(action)),()=>CounterEffects.Rebut(victim),"반박",()=>__instance && !__instance.m_isEnd && actor==De_Controller.m_curHero && order==__instance.m_curOrder && (action==null || action.Valid()) && (!manual || __instance.m_listTarget?.Contains(victim)==true),
+                ()=>{Effect(()=>ParryVisuals.Success(action,victim.m_debateAttribute.Pointer,null,victim));EnemyGroggy.Record(action);ImpactTiming.Cancel(true,true);actor.m_debateAttribute.GKIDNFBPHAF?.Remove(card);if(recoverHalfAP.Value)Effect(()=>ParryRecovery.DebateAP(victim));},
                 ()=>{if(action!=null)ImpactTiming.Finish(true);else ImpactTiming.ResumeDebate(__instance);},
-                ()=>{actor.StopSpeaking();return false;},defenderSide:victim.m_debateAttribute.IBLKPJDLABN),original,action).WrapToIl2Cpp();
+                ()=>{actor.StopSpeaking();return false;},defenderSide:victim.m_debateAttribute.MDCFKOCMANF),original,action).WrapToIl2Cpp();
         }catch(Exception e){mod.Log.LogWarning(e);}
     }
     internal static IEnumerator Strike(PerHitParry.Plan plan,PerHitParry.Step step){
         var a=plan.attack;
         if(a.debate){
             var actor=a.debater;var targets=a.speech?.m_listTarget;
-            if(!actor || targets==null || a.debateCard?.HFBAJIGHOAF!=MMGEDKCCMHH.GANKBONOKGD.Attack)yield break;
+            if(!actor || targets==null || a.debateCard?.DEDODPGACMI!=ALGDCHJGFKH.AHJCNIDMBBP.Attack)yield break;
             var list=new List<NPCCtrl>();
             // Native debate removes a target from m_listTarget BEFORE creating
             // its damage iterator. Its captured targetHero remains authoritative.
@@ -296,60 +296,60 @@ public sealed class DuelCounters : BasePlugin
             list.Sort((x,y)=>IsPlayer(y.GetHero()).CompareTo(IsPlayer(x.GetHero())));
             foreach(var victim in list){
                 if(!PerHitParry.Valid(plan))yield break;
-                var side=actor.m_debateAttribute.IBLKPJDLABN;
-                if(EnemyGroggy.IsStunned(true,victim.m_debateAttribute.Pointer)||!Opposed(side,victim.m_debateAttribute.IBLKPJDLABN))continue;
-                bool manual=PlayerBattleRules.Manual(true,victim.GetHero(),victim.m_debateAttribute.IBLKPJDLABN);
-                float chance=victim.m_debateAttribute.IBLKPJDLABN==FMHEOPMKFJB.Enemy?StrengthPressure.EnemyOdds(true,actor.m_debateAttribute.Pointer,victim.m_debateAttribute.Pointer):Odds(Stat(actor.GetHero(),actor.GetWise(),actor.GetWill()),Stat(victim.GetHero(),victim.GetWise(),victim.GetWill()),Souls(actor.GetHero()),Souls(victim.GetHero()),victim.GetHero());
+                var side=actor.m_debateAttribute.MDCFKOCMANF;
+                if(EnemyGroggy.IsStunned(true,victim.m_debateAttribute.Pointer)||!Opposed(side,victim.m_debateAttribute.MDCFKOCMANF))continue;
+                bool manual=PlayerBattleRules.Manual(true,victim.GetHero(),victim.m_debateAttribute.MDCFKOCMANF);
+                float chance=victim.m_debateAttribute.MDCFKOCMANF==KOCEDLMAGHL.Enemy?StrengthPressure.EnemyOdds(true,actor.m_debateAttribute.Pointer,victim.m_debateAttribute.Pointer):Odds(Stat(actor.GetHero(),actor.GetWise(),actor.GetWill()),Stat(victim.GetHero(),victim.GetWise(),victim.GetWill()),Souls(actor.GetHero()),Souls(victim.GetHero()),victim.GetHero());
                 if(NoDelay){
-                    Resolve(plan,step,victim.m_debateAttribute.Pointer,victim.m_debateAttribute.IBLKPJDLABN,manual,PlayerBattleRules.AutoRoll(true,victim.GetHero()),chance,()=>CounterEffects.Rebut(victim),()=>{
+                    Resolve(plan,step,victim.m_debateAttribute.Pointer,victim.m_debateAttribute.MDCFKOCMANF,manual,PlayerBattleRules.AutoRoll(true,victim.GetHero()),chance,()=>CounterEffects.Rebut(victim),()=>{
                         if(!PerHitParry.Block(plan,step,victim.m_debateAttribute.Pointer))return;
                         if(recoverHalfAP.Value)Effect(()=>ParryRecovery.DebateAP(victim));
                     });
                     continue;
                 }
-                yield return Intercept(null,manual,PlayerBattleRules.AutoRoll(true,victim.GetHero()),true,chance,side==FMHEOPMKFJB.Enemy,
+                yield return Intercept(null,manual,PlayerBattleRules.AutoRoll(true,victim.GetHero()),true,chance,side==KOCEDLMAGHL.Enemy,
                     ()=>new CounterGlow(actor.GetTransform(),actor.GetListRenderer(),actor.GetHighlighter(),ParryVisuals.Cost(a)),()=>CounterEffects.Rebut(victim),"반박",
                     ()=>PerHitParry.Valid(plan) && (step.debateVictim?.Pointer==victim.Pointer || a.speech.m_listTarget?.Contains(victim)==true),
                     ()=>{if(!PerHitParry.Block(plan,step,victim.m_debateAttribute.Pointer))return;if(recoverHalfAP.Value)Effect(()=>ParryRecovery.DebateAP(victim));},
-                    ()=>{},()=>false,true,manual?PerHitParry.InputLimit(plan,step,window.Value,comboBudget.Value):-1,manual?spent=>PerHitParry.ChargeInput(plan,spent):null,defenderSide:victim.m_debateAttribute.IBLKPJDLABN);
+                    ()=>{},()=>false,true,manual?PerHitParry.InputLimit(plan,step,window.Value,comboBudget.Value):-1,manual?spent=>PerHitParry.ChargeInput(plan,spent):null,defenderSide:victim.m_debateAttribute.MDCFKOCMANF);
             }
         }else{
             var actor=a.fighter;var targets=Fi_Controller.m_listTargetHero;
-            if(actor==null || targets==null || a.fightCard?.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack)yield break;
-            var list=new List<GKHLLOOEEFN>();foreach(var t in targets)if(t!=null)list.Add(t);
+            if(actor==null || targets==null || a.fightCard?.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack)yield break;
+            var list=new List<EPLEJJOJJGD>();foreach(var t in targets)if(t!=null)list.Add(t);
             list.Sort((x,y)=>IsPlayer(y.GetHero()).CompareTo(IsPlayer(x.GetHero())));
             foreach(var victim in list){
                 if(!PerHitParry.Valid(plan))yield break;
-                var side=actor.GetAttribute().IBLKPJDLABN;
-                if(EnemyGroggy.IsStunned(false,victim.GetAttribute().Pointer)||!Opposed(side,victim.GetAttribute().IBLKPJDLABN))continue;
-                bool manual=PlayerBattleRules.Manual(false,victim.GetHero(),victim.GetAttribute().IBLKPJDLABN);
-                float chance=victim.GetAttribute().IBLKPJDLABN==FMHEOPMKFJB.Enemy?StrengthPressure.EnemyOdds(false,actor.GetAttribute().Pointer,victim.GetAttribute().Pointer):Odds(Stat(actor.GetHero(),actor.GetForce(),actor.GetWill()),Stat(victim.GetHero(),victim.GetForce(),victim.GetWill()),Souls(actor.GetHero()),Souls(victim.GetHero()),victim.GetHero());
+                var side=actor.GetAttribute().MDCFKOCMANF;
+                if(EnemyGroggy.IsStunned(false,victim.GetAttribute().Pointer)||!Opposed(side,victim.GetAttribute().MDCFKOCMANF))continue;
+                bool manual=PlayerBattleRules.Manual(false,victim.GetHero(),victim.GetAttribute().MDCFKOCMANF);
+                float chance=victim.GetAttribute().MDCFKOCMANF==KOCEDLMAGHL.Enemy?StrengthPressure.EnemyOdds(false,actor.GetAttribute().Pointer,victim.GetAttribute().Pointer):Odds(Stat(actor.GetHero(),actor.GetForce(),actor.GetWill()),Stat(victim.GetHero(),victim.GetForce(),victim.GetWill()),Souls(actor.GetHero()),Souls(victim.GetHero()),victim.GetHero());
                 if(NoDelay){
-                    Resolve(plan,step,victim.GetAttribute().Pointer,victim.GetAttribute().IBLKPJDLABN,manual,PlayerBattleRules.AutoRoll(false,victim.GetHero()),chance,()=>CounterEffects.Guard(victim),()=>{
+                    Resolve(plan,step,victim.GetAttribute().Pointer,victim.GetAttribute().MDCFKOCMANF,manual,PlayerBattleRules.AutoRoll(false,victim.GetHero()),chance,()=>CounterEffects.Guard(victim),()=>{
                         if(!PerHitParry.Block(plan,step,victim.GetAttribute().Pointer,victim))return;
                         if(recoverHalfAP.Value)Effect(()=>ParryRecovery.FightAP(victim));
                     });
                     continue;
                 }
-                yield return Intercept(null,manual,PlayerBattleRules.AutoRoll(false,victim.GetHero()),false,chance,side==FMHEOPMKFJB.Enemy,
+                yield return Intercept(null,manual,PlayerBattleRules.AutoRoll(false,victim.GetHero()),false,chance,side==KOCEDLMAGHL.Enemy,
                     ()=>new CounterGlow(actor.GetTransform(),actor.GetListRenderer(),actor.GetHighlighter(),ParryVisuals.Cost(a)),()=>CounterEffects.Guard(victim),"패링",
                     ()=>PerHitParry.Valid(plan) && Fi_Controller.m_listTargetHero?.Contains(victim)==true,
                     ()=>{if(!PerHitParry.Block(plan,step,victim.GetAttribute().Pointer,victim))return;if(recoverHalfAP.Value)Effect(()=>ParryRecovery.FightAP(victim));},
-                    ()=>{},()=>false,true,manual?PerHitParry.InputLimit(plan,step,window.Value,comboBudget.Value):-1,manual?spent=>PerHitParry.ChargeInput(plan,spent):null,defenderSide:victim.GetAttribute().IBLKPJDLABN);
+                    ()=>{},()=>false,true,manual?PerHitParry.InputLimit(plan,step,window.Value,comboBudget.Value):-1,manual?spent=>PerHitParry.ChargeInput(plan,spent):null,defenderSide:victim.GetAttribute().MDCFKOCMANF);
             }
         }
     }
-    static void Resolve(PerHitParry.Plan p,PerHitParry.Step s,IntPtr attribute,FMHEOPMKFJB defenderSide,bool manual,bool autoRoll,float chance,Action guard,Action success){
+    static void Resolve(PerHitParry.Plan p,PerHitParry.Step s,IntPtr attribute,KOCEDLMAGHL defenderSide,bool manual,bool autoRoll,float chance,Action guard,Action success){
         if(EnemyGroggy.IsStunned(p.attack.debate,attribute))return;
         if(manual && CueInput){
             RealtimeParry.BindCue(p.attack,s);
             if(RealtimeParry.ConsumeCue(p.attack,attribute,s.cueStart,s.cueDeadline,Time.unscaledTimeAsDouble)){
                 RealtimeParry.Audit(p.attack,"cue-success",$"step={s.index} victim={attribute}");
-                RealtimeParry.Success(p.attack,attribute);SuccessSound(p.attack,s,defenderSide==FMHEOPMKFJB.Enemy);success();return;
+                RealtimeParry.Success(p.attack,attribute);SuccessSound(p.attack,s,defenderSide==KOCEDLMAGHL.Enemy);success();return;
             }
-            if(Instant(p.attack,attribute,false,autoRoll,chance,guard,defenderSide==FMHEOPMKFJB.Enemy,s)){success();return;}
-        }else if(Instant(p.attack,attribute,manual,autoRoll,chance,guard,defenderSide==FMHEOPMKFJB.Enemy,s)){success();return;}
-        if(manual)LateParry.Add(p,s,attribute,guard,()=>{SuccessSound(p.attack,s,defenderSide==FMHEOPMKFJB.Enemy);success();});
+            if(Instant(p.attack,attribute,false,autoRoll,chance,guard,defenderSide==KOCEDLMAGHL.Enemy,s)){success();return;}
+        }else if(Instant(p.attack,attribute,manual,autoRoll,chance,guard,defenderSide==KOCEDLMAGHL.Enemy,s)){success();return;}
+        if(manual)LateParry.Add(p,s,attribute,guard,()=>{SuccessSound(p.attack,s,defenderSide==KOCEDLMAGHL.Enemy);success();});
     }
     static void SuccessSound(ImpactTiming.Attack a,PerHitParry.Step s,bool enemy){
         if(!sound.Value)return;
@@ -370,7 +370,7 @@ public sealed class DuelCounters : BasePlugin
         SuccessSound(a,step,enemyDefender);
         return true;
     }
-    static IEnumerator Intercept(NativeRoutine original,bool manual,bool autoRoll,bool debate,float chance,bool enemyAttack,Func<CounterGlow> illuminate,Action guard,string name,Func<bool> valid,Action discard,Action finish,Func<bool> reaction,bool continueAttack=false,float inputLimit=-1,Action<float> chargeInput=null,FMHEOPMKFJB defenderSide=FMHEOPMKFJB.MySide){
+    static IEnumerator Intercept(NativeRoutine original,bool manual,bool autoRoll,bool debate,float chance,bool enemyAttack,Func<CounterGlow> illuminate,Action guard,string name,Func<bool> valid,Action discard,Action finish,Func<bool> reaction,bool continueAttack=false,float inputLimit=-1,Action<float> chargeInput=null,KOCEDLMAGHL defenderSide=KOCEDLMAGHL.MySide){
         if(restorePending!=null){if(original!=null)yield return original;yield break;}
         int soundCost=ParryVisuals.Cost(ImpactTiming.Current(debate));
         int token=++generation;
@@ -408,7 +408,7 @@ public sealed class DuelCounters : BasePlugin
         if(manual){readyAt=0;contactUntil=Time.unscaledTimeAsDouble+(continueAttack?0:.34);}
         discard();
         if(!byHand)Effect(guard);
-        if(sound.Value)Effect(()=>CounterEffects.Clang(soundCost,defenderSide==FMHEOPMKFJB.Enemy));
+        if(sound.Value)Effect(()=>CounterEffects.Clang(soundCost,defenderSide==KOCEDLMAGHL.Enemy));
         bool recoil=false;Effect(()=>recoil=reaction());
         if(continueAttack){if(token==generation && valid())finish();yield break;}
         if(!playerWindow && !recoil){if(token==generation && valid())finish();yield break;}
@@ -429,6 +429,3 @@ public sealed class DuelCounters : BasePlugin
         if(token==generation && valid())finish();
     }
 }
-
-
-

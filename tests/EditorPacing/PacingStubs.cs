@@ -14,16 +14,16 @@ namespace UnityEngine{
 }
 
 namespace Il2CppSystem.Collections.Generic{public class List<T>:System.Collections.Generic.List<T>{}}
-class KJFOPOCBHBM{public enum CCENIDMDCCN{Attack,Buff}public CCENIDMDCCN HFBAJIGHOAF;public string OJPECMNINNA;}
-class MMGEDKCCMHH{public enum GANKBONOKGD{Attack,Buff}public GANKBONOKGD HFBAJIGHOAF;}
-class PKLOJNCAOND{static int id;public IntPtr Pointer=(IntPtr)(++id);public bool EBHFFNHELFB,GHEGCDIKHDI,GLBFOMGOIIO;public int MFAPFHKKMOK;public float DHBBBOOGECL;}
-class PFPODJLPKPL{public string HIENOINGBCN;public float PIJKBOHAMDK;public List<PKLOJNCAOND> DGBOCHKBFJG=new();}
-class Fi_Controller{public bool LoadAttackAnim()=>true;public IntPtr Pointer=(IntPtr)10;public static bool m_isLaunchingAttack=true;public int m_curAnimationIndex;public List<PFPODJLPKPL> m_listBattleAnimation=new();public List<int> m_listEventIndex=new(){0};}
-class De_Controller{public void LoadAttackAnim(){}public IntPtr Pointer=(IntPtr)20;public PFPODJLPKPL m_debateAnimation;public int m_curAnimationIndex;}
-class GKHLLOOEEFN{public UnityEngine.Animator animator=new();public UnityEngine.Animator GetAnimator()=>animator;}
+class CPKABDGLLIM{public enum MHPALKEHNBD{Attack,Buff}public MHPALKEHNBD DEDODPGACMI;public string GNBJMIDPNMF;}
+class ALGDCHJGFKH{public enum AHJCNIDMBBP{Attack,Buff}public AHJCNIDMBBP DEDODPGACMI;}
+class GOMGEHNNMNI{static int id;public IntPtr Pointer=(IntPtr)(++id);public bool NIBBPLDGFKJ,BJCILGDCBPC,GGPNECJLJFN;public int PHBEBJEKPON;public float FKIMDECKPAD;}
+class KAPJCBMDPLE{public string DJCAONNAOAG;public float LEDAKMNAONC;public List<GOMGEHNNMNI> PMLBNKPPNIG=new();}
+class Fi_Controller{public bool LoadAttackAnim()=>true;public IntPtr Pointer=(IntPtr)10;public static bool m_isLaunchingAttack=true;public int m_curAnimationIndex;public List<KAPJCBMDPLE> m_listBattleAnimation=new();public List<int> m_listEventIndex=new(){0};}
+class De_Controller{public void LoadAttackAnim(){}public IntPtr Pointer=(IntPtr)20;public KAPJCBMDPLE m_debateAnimation;public int m_curAnimationIndex;}
+class EPLEJJOJJGD{public UnityEngine.Animator animator=new();public UnityEngine.Animator GetAnimator()=>animator;}
 class NPCCtrl{}
-class GlobalUpdateCtrl{[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]public void Update(){}public void DGKHPLBKLJB(){}public void LDKGPFEBOBD(){}}
-class HILPKINAKPL{public static UnityEngine.AnimationClip NGFCCDLMGAN(string s,int i)=>new();}
+class GlobalUpdateCtrl{[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]public void Update(){}public void HIILMHMMIMA(){}public void LDKGPFEBOBD(){}}
+class CHCELLDCPEF{public static UnityEngine.AnimationClip HCMBCDHBCPN(string s,int i)=>new();}
 class Fi_BattleCtrlUI{public static bool m_isAccelerate=true;}class De_DebateCtrlUI{public static bool m_isAccelerate=true;}
 namespace Vow.Counters{
  static class DuelCounters{public static bool NoDelay=true,QuickBasic=true;public static float AttackLead=0,QuickBasicSpeed=.35f,WarningLead=0;public static void Warn(string s){} }
@@ -33,7 +33,7 @@ namespace Vow.Counters{
  static class ContactEffects{internal struct Context{}public static Context Begin()=>new();public static void Set(PerHitParry.Plan p,PerHitParry.Step s){}public static void Nearest(PerHitParry.Plan p,int i,float f){}public static Exception EventEnd(Context c,Exception e)=>e;}
  static class ImpactTiming{
   public static Attack current;public static Attack Current(bool d)=>current;
-  internal class Attack{public bool valid=true,debate,preparing,launchEntered,quickBasic,quickBasicChecked,quickContactPassed,animationLoaded=true,cancelled,motionFinished,warningPlanned;public int quickContactAnimation=-1,firstContactAnimation;public float quickContactTime,quickNativeLead,firstContactTime,requestedWarning,warningCap;public double preparationAt,preparationElapsed,quickLoadedAt,firstCueAt=-1;public Fi_Controller fight=new();public De_Controller speech=new();public GKHLLOOEEFN fighter=new();public KJFOPOCBHBM fightCard=new();public MMGEDKCCMHH debateCard;public PerHitParry.Plan strikes;public AttackClipClock.State clipClock;public bool Valid()=>valid;}
+  internal class Attack{public bool valid=true,debate,preparing,launchEntered,quickBasic,quickBasicChecked,quickContactPassed,animationLoaded=true,cancelled,motionFinished,warningPlanned;public int quickContactAnimation=-1,firstContactAnimation;public float quickContactTime,quickNativeLead,firstContactTime,requestedWarning,warningCap;public double preparationAt,preparationElapsed,quickLoadedAt,firstCueAt=-1;public Fi_Controller fight=new();public De_Controller speech=new();public EPLEJJOJJGD fighter=new();public CPKABDGLLIM fightCard=new();public ALGDCHJGFKH debateCard;public PerHitParry.Plan strikes;public AttackClipClock.State clipClock;public bool Valid()=>valid;}
  }
 }
 

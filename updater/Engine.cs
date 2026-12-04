@@ -31,6 +31,14 @@ internal static class Engine
     internal const string Api = "https://api.github.com/repos/dpo393366-tech/HeroesVowParry/releases/latest";
     internal const string DownloadPrefix = "https://github.com/dpo393366-tech/HeroesVowParry/releases/download/";
     internal static readonly string[] Names = { "DuelCounters", "DodgeLimit" };
+    internal const string AssetName = "HeroesVowParry-update-api2.zip";
+    internal static bool GameCompatible(string root)
+    {
+        try {
+            var bytes=File.ReadAllBytes(Path.Combine(root,"ThreeKingdom_Data/il2cpp_data/Metadata/global-metadata.dat"));
+            return new[]{"FDJBDOAONLG","PINJNOCABLN","BKHCODLOGPI"}.All(n=>bytes.AsSpan().IndexOf(System.Text.Encoding.ASCII.GetBytes("\0"+n+"\0"))>=0);
+        } catch { return false; }
+    }
     internal static string Hash(byte[] data) => Convert.ToHexString(SHA256.HashData(data));
     static string FileHash(string file) => Hash(File.ReadAllBytes(file));
     static string Destination(string root, string name) => Path.Combine(root, "BepInEx", "plugins", name, name + ".dll");
@@ -72,7 +80,7 @@ internal static class Engine
         using var doc = JsonDocument.Parse(data);
         var release = doc.RootElement;
         if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) throw new InvalidDataException("Not a stable release.");
-        var assets = release.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("name").GetString() == "HeroesVowParry-update.zip").ToArray();
+        var assets = release.GetProperty("assets").EnumerateArray().Where(a => a.GetProperty("name").GetString() == AssetName).ToArray();
         if (assets.Length != 1) throw new InvalidDataException("No startup update asset in this release.");
         var asset = assets[0];
         var url = asset.GetProperty("browser_download_url").GetString();
@@ -112,6 +120,7 @@ internal static class Engine
             if (!held) { log("Update already running; skipped."); return; }
             Recover(root, log);
             if (!enabled) { log("Auto update disabled."); return; }
+            if (!GameCompatible(root)) { log("Required game APIs are not present; installed modules and settings preserved."); return; }
             // An explicitly removed module must never be resurrected by the updater.
             if (Names.Any(n => !File.Exists(Destination(root, n)))) { log("A module is absent; automatic reinstall skipped."); return; }
             if (!OwnedInstallation(root)) { log("Local modules changed outside the standalone installer; preserving them."); return; }

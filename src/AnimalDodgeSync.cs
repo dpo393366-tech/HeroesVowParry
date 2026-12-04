@@ -22,7 +22,7 @@ internal static class AnimalDodgeSync
         internal float speed,remaining; internal Tween tween;
     }
     static readonly Dictionary<IntPtr,Motion> active=new();
-    static readonly string[] callbacks={"EILMLCEIOIE","LKGKEGKCOLE","GMCBAHMAMPK","PJPIFIHGPNE","JMLNJGBGOPG"};
+    static readonly string[] callbacks={"HIDCFNGEKPJ","ODNOIHINMGH","DKIFONJHNEJ","CHEPLCDCKKN","FCPPEPENMLJ"};
     static Motion capturing;
     static int notes;
     static bool installed;
@@ -33,7 +33,7 @@ internal static class AnimalDodgeSync
         foreach(string name in callbacks){
             h.Patch(AccessTools.DeclaredMethod(typeof(AnimalCtrl),name),prefix:new HarmonyMethod(typeof(AnimalDodgeSync),nameof(Stage)),finalizer:new HarmonyMethod(typeof(AnimalDodgeSync),nameof(StageDone)));
         }
-        h.Patch(AccessTools.DeclaredMethod(typeof(AnimalCtrl),"JMLNJGBGOPG"),postfix:new HarmonyMethod(typeof(AnimalDodgeSync),nameof(Ended)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(AnimalCtrl),"FCPPEPENMLJ"),postfix:new HarmonyMethod(typeof(AnimalDodgeSync),nameof(Ended)));
         h.Patch(AccessTools.DeclaredMethod(typeof(ShortcutExtensions),"DOMove",new[]{typeof(Transform),typeof(Vector3),typeof(float),typeof(bool)}),postfix:new HarmonyMethod(typeof(AnimalDodgeSync),nameof(CaptureTween)));
         foreach(string name in new[]{"SetPosition","Recycle","PlayDeathAnimation"})
             h.Patch(AccessTools.DeclaredMethod(typeof(AnimalCtrl),name),prefix:new HarmonyMethod(typeof(AnimalDodgeSync),nameof(Interrupt)));
@@ -44,7 +44,7 @@ internal static class AnimalDodgeSync
     static bool Finite(Vector3 p)=>float.IsFinite(p.x)&&float.IsFinite(p.y)&&float.IsFinite(p.z);
     static void Note(Motion m,string reason){
         if(notes++>=128)return;
-        DuelCounters.StabilityNote($"animal-dodge {reason} actor={m.actor.Pointer} root={m.root?.position} home={m.origin} nativeHome={m.actor.OBGCHDBMLBJ} destination={m.actor.HPNHCDEJGKK} nav={(m.agent&&m.agent.enabled&&m.agent.isOnNavMesh?m.agent.nextPosition:Vector3.zero)}");
+        DuelCounters.StabilityNote($"animal-dodge {reason} actor={m.actor.Pointer} root={m.root?.position} home={m.origin} nativeHome={m.actor.MIJLCFEHNDB} destination={m.actor.DDAFOBCEEEJ} nav={(m.agent&&m.agent.enabled&&m.agent.isOnNavMesh?m.agent.nextPosition:Vector3.zero)}");
     }
     static void Try(Action a){try{a();}catch(Exception e){DuelCounters.Warn("짐승 회피 위치 정리: "+e.Message);}}
     static void Kill(Motion m){var tween=m.tween;m.tween=null;if(tween!=null&&TweenExtensions.IsActive(tween))TweenExtensions.Kill(tween,false);}
@@ -52,7 +52,7 @@ internal static class AnimalDodgeSync
         if(!installed||!Battle||!__instance)return true;
         // A parry recoil already owns position. Retain the dodge result but do
         // not launch a second physical displacement against that owner.
-        if(CounterMotion.Owns(__instance.Cast<GKHLLOOEEFN>()))return false;
+        if(CounterMotion.Owns(__instance.Cast<EPLEJJOJJGD>()))return false;
         Finish(__instance,"replaced");
         var root=__instance.GetTransform();if(!root||!Finite(root.position))return true;
         var m=new Motion{actor=__instance,root=root,origin=root.position,agent=__instance.GetNavAgent(),animator=__instance.GetAnimator()};
@@ -65,7 +65,7 @@ internal static class AnimalDodgeSync
             if(m.animator){m.rootMotion=m.animator.applyRootMotion;m.speed=m.animator.speed;m.animator.applyRootMotion=false;}
             // Save home before native StartDodge: repeats must never accumulate
             // an intermediate sidestep as the next origin.
-            __instance.EDJIDCFHLOP=false;__instance.OBGCHDBMLBJ=m.origin;
+            __instance.ODLGMHJABEI=false;__instance.MIJLCFEHNDB=m.origin;
             var delta=__1-m.origin;delta.y=0;
             float limit=Mathf.Clamp(m.agent?m.agent.radius*2:1.5f,1,2.5f);
             if(!Finite(__1))__1=m.origin;
@@ -98,29 +98,28 @@ internal static class AnimalDodgeSync
         Try(()=>Note(m,reason));
         foreach(string callback in callbacks)Try(()=>{if(actor)actor.CancelInvoke(callback);});
         Try(()=>Kill(m));
-        Try(()=>{if(actor){actor.EDJIDCFHLOP=false;actor.OBGCHDBMLBJ=m.origin;actor.HPNHCDEJGKK=m.origin;}});
+        Try(()=>{if(actor){actor.ODLGMHJABEI=false;actor.MIJLCFEHNDB=m.origin;actor.DDAFOBCEEEJ=m.origin;}});
         // Only the captured dodge root, never skeleton bones or other actors.
         Try(()=>{if(m.root)m.root.position=m.origin;});
         Try(()=>{if(m.agent&&m.agent.enabled&&m.agent.isOnNavMesh){bool ok=m.agent.Warp(m.origin);if(!ok)Note(m,"nav-warp-failed");m.agent.isStopped=m.stopped;}});
         Try(()=>{if(m.agent){m.agent.updatePosition=m.updatePosition;m.agent.updateRotation=m.updateRotation;}});
         Try(()=>{if(m.animator){m.animator.applyRootMotion=m.rootMotion;m.animator.speed=m.speed;}});
     }
-    internal static void Cancel(GKHLLOOEEFN hero){var animal=hero?.TryCast<AnimalCtrl>();if(animal!=null)Finish(animal,"parry-takeover");}
+    internal static void Cancel(EPLEJJOJJGD hero){var animal=hero?.TryCast<AnimalCtrl>();if(animal!=null)Finish(animal,"parry-takeover");}
     internal static void Tick(){
         if(active.Count==0)return;
         foreach(var m in new List<Motion>(active.Values)){
             if(!m.actor||!m.root||!Battle){Finish(m.actor,"battle-exit");continue;}
             if(!Application.isFocused||Time.timeScale<=0)continue;
             m.remaining-=Time.deltaTime;
-            if(m.remaining<=0||!m.actor.EDJIDCFHLOP)Finish(m.actor,"completion-guard");
+            if(m.remaining<=0||!m.actor.ODLGMHJABEI)Finish(m.actor,"completion-guard");
         }
     }
     internal static void Reset(){foreach(var m in new List<Motion>(active.Values))Finish(m.actor,"reset");capturing=null;notes=0;}
 #else
     internal static void Install(HarmonyLib.Harmony h){}
-    internal static void Cancel(GKHLLOOEEFN hero){}
+    internal static void Cancel(EPLEJJOJJGD hero){}
     internal static void Tick(){}
     internal static void Reset(){}
 #endif
 }
-

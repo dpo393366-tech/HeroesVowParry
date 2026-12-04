@@ -16,8 +16,8 @@ internal static class CardLatency {
         Panel.Hook(h,typeof(Fi_Controller),"LaunchAttack",typeof(CardLatency),before:nameof(FightRequest));
         Panel.Hook(h,typeof(De_Controller),"LaunchAttack",typeof(CardLatency),before:nameof(DebateRequest));
     }
-    static void FightRequest(){if(Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd)fight=new(){requested=Time.unscaledTimeAsDouble,card=Fi_Controller.m_curCard?.OJPECMNINNA,actor=Fi_Controller.m_curHero?.Pointer??IntPtr.Zero};}
-    static void DebateRequest(){if(De_Controller.m_isInDebate)debate=new(){requested=Time.unscaledTimeAsDouble,card=De_Controller.m_curCard?.OJPECMNINNA,actor=De_Controller.m_curHero?.Pointer??IntPtr.Zero};}
+    static void FightRequest(){if(Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd)fight=new(){requested=Time.unscaledTimeAsDouble,card=Fi_Controller.m_curCard?.GNBJMIDPNMF,actor=Fi_Controller.m_curHero?.Pointer??IntPtr.Zero};}
+    static void DebateRequest(){if(De_Controller.m_isInDebate)debate=new(){requested=Time.unscaledTimeAsDouble,card=De_Controller.m_curCard?.GNBJMIDPNMF,actor=De_Controller.m_curHero?.Pointer??IntPtr.Zero};}
     static Request Current(bool speech)=>speech?debate:fight;
     internal static void Hold(bool speech,string reason){var r=Current(speech);if(r!=null){r.holds++;r.reason=reason;}}
     internal static void Begin(ImpactTiming.Attack a){var r=Current(a.debate);if(r!=null&&r.native==0)r.native=Time.unscaledTimeAsDouble;}
@@ -26,7 +26,7 @@ internal static class CardLatency {
         double now=Time.unscaledTimeAsDouble;
         if(now-budgetAt>60){budgetAt=now;writes=0;}if(writes++>=120)return;
         // Match captured identity; special counterattacks may replace a request.
-        if(r.actor!=(a.debate?a.debater.Pointer:a.fighter.Pointer)||r.card!=(a.debate?a.debateCard?.OJPECMNINNA:a.fightCard?.OJPECMNINNA))return;
+        if(r.actor!=(a.debate?a.debater.Pointer:a.fighter.Pointer)||r.card!=(a.debate?a.debateCard?.GNBJMIDPNMF:a.fightCard?.GNBJMIDPNMF))return;
         string line=$"{DateTime.Now:s} card={r.card} debate={a.debate} actor={r.actor} requestToLoadMs={(now-r.requested)*1000:F2} modGateMs={(r.native>0?r.native-r.requested:0)*1000:F2} nativeSetupMs={(r.native>0?now-r.native:0)*1000:F2} configuredLead={DuelCounters.AttackLead:F3} heldFrames={r.holds} reason={r.reason} scale={Time.timeScale:F2}";
         CombatLog.Write(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath,"DuelCounters-card-latency.log"),131072,line+Environment.NewLine);
     }

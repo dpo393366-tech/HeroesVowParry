@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$PreviousDir)
+﻿param([Parameter(Mandatory=$true)][string]$PreviousDir)
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot
 $out=Join-Path $repo 'bin/tests'

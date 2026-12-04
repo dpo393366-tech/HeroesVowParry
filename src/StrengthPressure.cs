@@ -72,58 +72,58 @@ internal static class StrengthPressure
     }
     // Native soul array order: war=0, martial=1, debate=2. Read the raw
     // relevant soul only; do not invoke the native martial-to-debate override.
-    static double Soul(CLAGKDECFID hero,bool debate){
-        var p=hero?.LMPMNLLGOEC?.GKAPBPDPDJI;int index=debate?2:1;
+    static double Soul(COAEICEFHJA hero,bool debate){
+        var p=hero?.AMPFPDCFKML?.ILJFHKOMGJA;int index=debate?2:1;
         return p==null||p.Length<=index?0:Math.Max(0,(double)p[index]);
     }
-    static void Quality(Profile p,EIFBNDCHLML s,bool debate){
+    static void Quality(Profile p,DCPAPDEEPKC s,bool debate){
         if(s==null)return;
-        var active=debate?s.HLIIGOFFOMG:s.IDPNHIGMEPD;var passive=debate?s.ODHEOJDJMIH:s.EJDJDDPLJFG;
+        var active=debate?s.KEHNBNMLJAB:s.JMAJNCHGGJC;var passive=debate?s.LOJEOPNMFPP:s.DMAAPCAKOGG;
         double sum=0;int count=0;
         if(active!=null)for(int i=0;i<Math.Min(64,active.Length);i++){
             var id=active[i];if(string.IsNullOrEmpty(id))continue;
-            if(debate){if(AEHAGJAKNEK.HNKEGCKHIHN.TryGetValue(id,out var c)){sum+=1+(int)c.HDMOEKGEPFE;count++;}}
-            else if(AEHAGJAKNEK.KOANIABOBNM.TryGetValue(id,out var c)){sum+=1+(int)c.HDMOEKGEPFE;count++;}
+            if(debate){if(OOAOLFDEOIM.DMLHECAGFKG.TryGetValue(id,out var c)){sum+=1+(int)c.JLGAEAFCMJH;count++;}}
+            else if(OOAOLFDEOIM.IBJLPCEMNGJ.TryGetValue(id,out var c)){sum+=1+(int)c.JLGAEAFCMJH;count++;}
         }
         if(passive!=null)for(int i=0;i<Math.Min(64,passive.Length);i++){
             var id=passive[i];if(string.IsNullOrEmpty(id))continue;
-            if(debate){if(AEHAGJAKNEK.CEFOHJIHNLC.TryGetValue(id,out var c)){sum+=1+(int)c.HDMOEKGEPFE;count++;}}
-            else if(AEHAGJAKNEK.GDENCMFPPOE.TryGetValue(id,out var c)){sum+=1+(int)c.HDMOEKGEPFE;count++;}
+            if(debate){if(OOAOLFDEOIM.FHHEJIHJEMN.TryGetValue(id,out var c)){sum+=1+(int)c.JLGAEAFCMJH;count++;}}
+            else if(OOAOLFDEOIM.BIAHBGCAOFG.TryGetValue(id,out var c)){sum+=1+(int)c.JLGAEAFCMJH;count++;}
         }
         p.quality=count>0?sum/count:1;
     }
-    static Profile FightProfile(GKHLLOOEEFN actor){
+    static Profile FightProfile(EPLEJJOJJGD actor){
         var attr=actor.GetAttribute();var hero=actor.GetHero();var key=(false,attr.Pointer);
         if(profiles.TryGetValue(key,out var old)&&old.hero==(hero?.Pointer??IntPtr.Zero))return old;
-        var p=new Profile{hero=hero?.Pointer??IntPtr.Zero,attack=Math.Max(1,attr.MIPCJKHEHFO(false)),defence=Math.Max(0,attr.FCJJDMAMNHA(false)),souls=Soul(hero,false),debateSoul=Soul(hero,true),intellect=Math.Max(0,actor.GetWise()),martial=true};
+        var p=new Profile{hero=hero?.Pointer??IntPtr.Zero,attack=Math.Max(1,attr.LJPFLFEAMNN(false)),defence=Math.Max(0,attr.COIENLNPCEI(false)),souls=Soul(hero,false),debateSoul=Soul(hero,true),intellect=Math.Max(0,actor.GetWise()),martial=true};
         double total=0;int count=0;seen.Clear();
-        void Card(KJFOPOCBHBM c){
-            if(c==null||c.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack||!seen.Add(c.OJPECMNINNA)||count>=64)return;
-            int cost=Math.Max(1,attr.HIMGMJJKFFL(c,false));
+        void Card(CPKABDGLLIM c){
+            if(c==null||c.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack||!seen.Add(c.GNBJMIDPNMF)||count>=64)return;
+            int cost=Math.Max(1,attr.HEIEHODPMOI(c,false));
             // Authored card coefficient. Do not execute custom skill scripts or
             // sample current target buffs merely to evaluate a character.
-            double power=c.MJKIDEMJEOG;if(!double.IsFinite(power)||power<=0)return;
+            double power=c.IPDBMFMGKLK;if(!double.IsFinite(power)||power<=0)return;
             total+=power/cost;count++;
         }
-        var slots=hero?.LMPMNLLGOEC?.IDPNHIGMEPD;
-        if(slots!=null)for(int i=0;i<Math.Min(64,slots.Length);i++)if(!string.IsNullOrEmpty(slots[i])&&AEHAGJAKNEK.KOANIABOBNM.TryGetValue(slots[i],out var c))Card(c);
+        var slots=hero?.AMPFPDCFKML?.JMAJNCHGGJC;
+        if(slots!=null)for(int i=0;i<Math.Min(64,slots.Length);i++)if(!string.IsNullOrEmpty(slots[i])&&OOAOLFDEOIM.IBJLPCEMNGJ.TryGetValue(slots[i],out var c))Card(c);
         // No current-hand sampling: draw RNG must not change the prebattle rating.
         // Beasts without equipment use their native attack/defence baseline.
         if(count>0)p.efficiency=Math.Clamp(total/count*Math.Max(1,Math.Min(actor.GetBattleAPRecovery(),actor.GetBattleDrawCardNum()*2)),.1,20);
-        Quality(p,hero?.LMPMNLLGOEC,false);profiles[key]=p;return p;
+        Quality(p,hero?.AMPFPDCFKML,false);profiles[key]=p;return p;
     }
     static Profile DebateProfile(NPCCtrl actor){
         var a=actor.m_debateAttribute;var hero=actor.GetHero();var key=(true,a.Pointer);
         if(profiles.TryGetValue(key,out var old)&&old.hero==(hero?.Pointer??IntPtr.Zero))return old;
-        var p=new Profile{hero=hero?.Pointer??IntPtr.Zero,attack=Math.Max(1,a.MIPCJKHEHFO(false)),defence=Math.Max(0,a.FCJJDMAMNHA(false)),souls=Soul(hero,true)};
-        var slots=hero?.LMPMNLLGOEC?.HLIIGOFFOMG;double power=0;int count=0;
-        if(slots!=null)for(int i=0;i<Math.Min(64,slots.Length);i++)if(!string.IsNullOrEmpty(slots[i])&&AEHAGJAKNEK.HNKEGCKHIHN.TryGetValue(slots[i],out var c)&&c.HFBAJIGHOAF==MMGEDKCCMHH.GANKBONOKGD.Attack&&float.IsFinite(c.MJKIDEMJEOG)&&c.MJKIDEMJEOG>0){power+=c.MJKIDEMJEOG/Math.Max(1,a.HIMGMJJKFFL(c,false));count++;}
-        if(count>0)p.efficiency=Math.Clamp(power/count*Math.Max(1,a.NPEECFFDLAF(false)),.1,20);
-        Quality(p,hero?.LMPMNLLGOEC,true);profiles[key]=p;return p;
+        var p=new Profile{hero=hero?.Pointer??IntPtr.Zero,attack=Math.Max(1,a.LJPFLFEAMNN(false)),defence=Math.Max(0,a.COIENLNPCEI(false)),souls=Soul(hero,true)};
+        var slots=hero?.AMPFPDCFKML?.KEHNBNMLJAB;double power=0;int count=0;
+        if(slots!=null)for(int i=0;i<Math.Min(64,slots.Length);i++)if(!string.IsNullOrEmpty(slots[i])&&OOAOLFDEOIM.DMLHECAGFKG.TryGetValue(slots[i],out var c)&&c.DEDODPGACMI==ALGDCHJGFKH.AHJCNIDMBBP.Attack&&float.IsFinite(c.IPDBMFMGKLK)&&c.IPDBMFMGKLK>0){power+=c.IPDBMFMGKLK/Math.Max(1,a.HEIEHODPMOI(c,false));count++;}
+        if(count>0)p.efficiency=Math.Clamp(power/count*Math.Max(1,a.LLKJCIHEINC(false)),.1,20);
+        Quality(p,hero?.AMPFPDCFKML,true);profiles[key]=p;return p;
     }
     static void FreezeFight(){Freeze(false);}
-    static void FreezeDebate(De_Controller.MOLBMLDLJEP __0){
-        if(__0==De_Controller.MOLBMLDLJEP.begin||__0==De_Controller.MOLBMLDLJEP.draw||__0==De_Controller.MOLBMLDLJEP.play)Freeze(true);
+    static void FreezeDebate(De_Controller.EBHGAEMBIJD __0){
+        if(__0==De_Controller.EBHGAEMBIJD.begin||__0==De_Controller.EBHGAEMBIJD.draw||__0==De_Controller.EBHGAEMBIJD.play)Freeze(true);
     }
     // Run before the first native action selection, not when cards/hits execute.
     // No rerating for HP loss, buffs, groggy, drawn cards, round or option changes.
@@ -131,25 +131,25 @@ internal static class StrengthPressure
         if(debate?debateFrozen:fightFrozen)return;
         if(!PlayerBattleRules.ManualCombat(debate))return;
         try{
-            var actors=new List<(IntPtr id,FMHEOPMKFJB side,Profile profile)>();
+            var actors=new List<(IntPtr id,KOCEDLMAGHL side,Profile profile)>();
             if(debate){
                 var roster=De_Controller.m_listHero;if(roster==null)return;
                 foreach(var actor in roster)if(actor&&actor.m_debateAttribute!=null)
-                    actors.Add((actor.m_debateAttribute.Pointer,actor.m_debateAttribute.IBLKPJDLABN,DebateProfile(actor)));
+                    actors.Add((actor.m_debateAttribute.Pointer,actor.m_debateAttribute.MDCFKOCMANF,DebateProfile(actor)));
                 if(actors.Count==0)return;
                 debateWindow=DuelCounters.CueWindow;
                 debateFrozen=true;
             }else{
                 var roster=Fi_Controller.m_listHero;if(roster==null)return;
                 foreach(var actor in roster)if(actor!=null&&actor.GetAttribute()!=null)
-                    actors.Add((actor.GetAttribute().Pointer,actor.GetAttribute().IBLKPJDLABN,FightProfile(actor)));
+                    actors.Add((actor.GetAttribute().Pointer,actor.GetAttribute().MDCFKOCMANF,FightProfile(actor)));
                 if(actors.Count==0)return;
                 fightWindow=DuelCounters.CueWindow;
                 fightFrozen=true;
             }
             // Build opposed enemy/defender pairs once. Controlling a different
             // allied officer never substitutes the protagonist's rating.
-            foreach(var attacker in actors)if(attacker.side==FMHEOPMKFJB.Enemy)
+            foreach(var attacker in actors)if(attacker.side==KOCEDLMAGHL.Enemy)
                 foreach(var defender in actors)if(DuelCounters.Opposed(attacker.side,defender.side))
                     Store(debate,attacker.id,defender.id,attacker.profile,defender.profile);
         }catch(Exception ex){
@@ -171,17 +171,17 @@ internal static class StrengthPressure
     static IntPtr PrimaryTarget(ImpactTiming.Attack a){
         if(a.debate){
             var targets=a.speech.m_listTarget;
-            if(targets!=null)foreach(var t in targets)if(t&&DuelCounters.Opposed(a.debater.m_debateAttribute.IBLKPJDLABN,t.m_debateAttribute.IBLKPJDLABN))return t.m_debateAttribute.Pointer;
+            if(targets!=null)foreach(var t in targets)if(t&&DuelCounters.Opposed(a.debater.m_debateAttribute.MDCFKOCMANF,t.m_debateAttribute.MDCFKOCMANF))return t.m_debateAttribute.Pointer;
         }else{
             var targets=Fi_Controller.m_listTargetHero;
-            if(targets!=null)foreach(var t in targets)if(t!=null&&DuelCounters.Opposed(a.fighter.GetAttribute().IBLKPJDLABN,t.GetAttribute().IBLKPJDLABN))return t.GetAttribute().Pointer;
+            if(targets!=null)foreach(var t in targets)if(t!=null&&DuelCounters.Opposed(a.fighter.GetAttribute().MDCFKOCMANF,t.GetAttribute().MDCFKOCMANF))return t.GetAttribute().Pointer;
         }
         return IntPtr.Zero;
     }
     internal static void Prepare(ImpactTiming.Attack a){
         if(a==null||a.pressure!=null||!a.animationLoaded||!a.Valid())return;
         // Only copy the precomputed result. No stats/gear/HP/hand reads here.
-        bool attack=a.debate?a.debateCard?.HFBAJIGHOAF==MMGEDKCCMHH.GANKBONOKGD.Attack:a.fightCard?.HFBAJIGHOAF==KJFOPOCBHBM.CCENIDMDCCN.Attack;
+        bool attack=a.debate?a.debateCard?.DEDODPGACMI==ALGDCHJGFKH.AHJCNIDMBBP.Attack:a.fightCard?.DEDODPGACMI==CPKABDGLLIM.MHPALKEHNBD.Attack;
         if(!attack)return;
         var target=PrimaryTarget(a);if(target==IntPtr.Zero)return;
         var s=a.pressure=new State{window=BaseWindow(a.debate),attacker=Attacker(a),defender=target};
@@ -206,11 +206,11 @@ internal static class StrengthPressure
         if(index!=s.clipIndex){
             Release(a);s.clipIndex=index;s.lastContact=-1;
             if(a.debate){
-                var events=a.speech.m_debateAnimation?.DGBOCHKBFJG;
-                if(events!=null)for(int i=0;i<Math.Min(4096,events.Count);i++){var e=events[i];if(e!=null&&e.EBHFFNHELFB&&float.IsFinite(e.DHBBBOOGECL))s.lastContact=Math.Max(s.lastContact,e.DHBBBOOGECL);}
+                var events=a.speech.m_debateAnimation?.PMLBNKPPNIG;
+                if(events!=null)for(int i=0;i<Math.Min(4096,events.Count);i++){var e=events[i];if(e!=null&&e.NIBBPLDGFKJ&&float.IsFinite(e.FKIMDECKPAD))s.lastContact=Math.Max(s.lastContact,e.FKIMDECKPAD);}
             }else{
-                var events=index>=0&&index<(a.fight.m_listBattleAnimation?.Count??0)?a.fight.m_listBattleAnimation[index]?.DGBOCHKBFJG:null;
-                if(events!=null)for(int i=0;i<Math.Min(4096,events.Count);i++){var e=events[i];if(e!=null&&(e.EBHFFNHELFB||e.GHEGCDIKHDI)&&float.IsFinite(e.DHBBBOOGECL))s.lastContact=Math.Max(s.lastContact,e.DHBBBOOGECL);}
+                var events=index>=0&&index<(a.fight.m_listBattleAnimation?.Count??0)?a.fight.m_listBattleAnimation[index]?.PMLBNKPPNIG:null;
+                if(events!=null)for(int i=0;i<Math.Min(4096,events.Count);i++){var e=events[i];if(e!=null&&(e.NIBBPLDGFKJ||e.BJCILGDCBPC)&&float.IsFinite(e.FKIMDECKPAD))s.lastContact=Math.Max(s.lastContact,e.FKIMDECKPAD);}
             }
         }
         var animator=a.debate?a.debater.GetAnimator():a.fighter.GetAnimator();if(!animator||s.lastContact<0){Release(a);return;}

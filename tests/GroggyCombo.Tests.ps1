@@ -1,4 +1,4 @@
-param([string]$SourceDir='')
+﻿param([string]$SourceDir='')
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot
 if(!$SourceDir){$SourceDir=Join-Path $repo 'src'}

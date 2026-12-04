@@ -49,11 +49,11 @@ internal static class CounterEffects
         }
         return played;
     }
-    static string Stance(GKHLLOOEEFN hero){
+    static string Stance(EPLEJJOJJGD hero){
         string key=hero.GetBattleAnimationName()??"";
         return key.EndsWith(".anim",StringComparison.OrdinalIgnoreCase)?key:key+".anim";
     }
-    internal static void Guard(GKHLLOOEEFN hero){
+    internal static void Guard(EPLEJJOJJGD hero){
         var animator=hero.GetAnimator();var controller=hero.GetOverrideController();
         var clip=Clip(TwoHandBlock);
         if(!clip)clip=Clip(WeaponGuard);
@@ -64,7 +64,7 @@ internal static class CounterEffects
         const string path="DebateAnimation/01Attack/A出手-停止-示意.anim";
         if(!Pose(hero.GetAnimator(),hero.GetOverrideController(),Clip(path),"Once"))Missing(path);
     }
-    internal static void Recoil(Fi_Controller fight,GKHLLOOEEFN attacker,GKHLLOOEEFN defender){
+    internal static void Recoil(Fi_Controller fight,EPLEJJOJJGD attacker,EPLEJJOJJGD defender){
         CounterMotion.Begin(attacker,defender);
         string stance=Stance(attacker);
         if(attacker.TryCast<AnimalCtrl>()!=null){
@@ -134,7 +134,7 @@ internal static class CounterEffects
             owned.spatialBlend=0;owned.pitch=1;owned.priority=32;
         }
         AudioSource src=owned;
-        if(src)src.PlayOneShot(clip,Mathf.Clamp01(GLIJMELMEHI.HCELAMFAEBG*GLIJMELMEHI.GGDOBCKGNJD));
+        if(src)src.PlayOneShot(clip,Mathf.Clamp01(KOGPOGOOCEH.PEPMIIODMCK*KOGPOGOOCEH.HIFOBJGKNEE));
     }
 }
 

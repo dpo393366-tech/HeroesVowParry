@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using HarmonyLib;
@@ -17,16 +17,16 @@ internal static class ContactEffects
     static bool replaying;
     static readonly List<Effect> effects=new();
     internal static void Install(Harmony h){
-        Hook(h,typeof(Fi_Controller),"Fly",nameof(Fly),new[]{typeof(GKHLLOOEEFN),typeof(float)});
-        Hook(h,typeof(Fi_Controller),"PushAndPull",nameof(Push),new[]{typeof(GKHLLOOEEFN),typeof(bool),typeof(float),typeof(float)});
+        Hook(h,typeof(Fi_Controller),"Fly",nameof(Fly),new[]{typeof(EPLEJJOJJGD),typeof(float)});
+        Hook(h,typeof(Fi_Controller),"PushAndPull",nameof(Push),new[]{typeof(EPLEJJOJJGD),typeof(bool),typeof(float),typeof(float)});
         Hook(h,typeof(Fi_Controller),"PlayBeHitAnimation",nameof(Hurt));
-        Hook(h,typeof(NFIDHHGKMDC),"MHJJJAACBFG",nameof(FightStatus));
-        Hook(h,typeof(NFIDHHGKMDC),"GGFCMDNNELG",nameof(FightStatus));
-        Hook(h,typeof(LEDJAIBAAJC),"MHJJJAACBFG",nameof(DebateStatus));
-        Hook(h,typeof(LEDJAIBAAJC),"GGFCMDNNELG",nameof(DebateStatus));
-        h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"GOGFJJDCOOF"),postfix:new HarmonyMethod(typeof(ContactEffects),nameof(DamageDone)));
+        Hook(h,typeof(GPHDJKNBMEJ),"LNKMBFHJMFA",nameof(FightStatus));
+        Hook(h,typeof(GPHDJKNBMEJ),"GJEMDPDBHPK",nameof(FightStatus));
+        Hook(h,typeof(HAJCFDPHNMG),"LNKMBFHJMFA",nameof(DebateStatus));
+        Hook(h,typeof(HAJCFDPHNMG),"GJEMDPDBHPK",nameof(DebateStatus));
+        h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"ABLFMJNHOGL"),postfix:new HarmonyMethod(typeof(ContactEffects),nameof(DamageDone)));
         h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller),"TriggerBuff"),postfix:new HarmonyMethod(typeof(ContactEffects),nameof(BuffRoutine)));
-        h.Patch(AccessTools.DeclaredMethod(typeof(De_Controller),"LPCFCBBBIOH"),postfix:new HarmonyMethod(typeof(ContactEffects),nameof(BuffRoutine)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(De_Controller),"DOOGFLNDMPC"),postfix:new HarmonyMethod(typeof(ContactEffects),nameof(BuffRoutine)));
     }
     static void Hook(Harmony h,Type t,string method,string patch,Type[] args=null)=>h.Patch(AccessTools.DeclaredMethod(t,method,args),prefix:new HarmonyMethod(typeof(ContactEffects),patch));
     internal static Context Begin(){var state=new Context{scope=true,outer=current};current=null;return state;}
@@ -47,24 +47,24 @@ internal static class ContactEffects
         if(best!=null)Set(p,best);
     }
     internal static Exception EventEnd(Context __state,Exception __exception){if(__state?.scope==true)current=__state.outer;return __exception;}
-    static bool Gate(GKHLLOOEEFN target,Action apply){
+    static bool Gate(EPLEJJOJJGD target,Action apply){
         var c=current;
         if(c==null && PerHitParry.running!=null)c=new Context{plan=PerHitParry.running.plan,step=PerHitParry.running.step};
         if(replaying || !DuelCounters.NoDelay || c==null || target==null || !PerHitParry.Valid(c.plan))return true;
         var actor=c.plan.attack.fighter;
-        if(actor==null || !DuelCounters.Opposed(actor.GetAttribute().IBLKPJDLABN,target.GetAttribute().IBLKPJDLABN))return true;
+        if(actor==null || !DuelCounters.Opposed(actor.GetAttribute().MDCFKOCMANF,target.GetAttribute().MDCFKOCMANF))return true;
         var attr=target.GetAttribute().Pointer;
         if(c.step.blocked.Contains(attr))return false;
         if(c.step.done && c.step.damaged.Contains(attr))return true;
         if(effects.Count>=2048){DuelCounters.Warn("피격 연출 보류 상한 · 추가 연출 생략");return false;}
         effects.Add(new Effect{contact=c,attr=attr,apply=apply});return false;
     }
-    static bool Fly(Fi_Controller __instance,GKHLLOOEEFN __0,float __1)=>Gate(__0,()=>__instance.Fly(__0,__1));
-    static bool Push(Fi_Controller __instance,GKHLLOOEEFN __0,bool __1,float __2,float __3)=>Gate(__0,()=>__instance.PushAndPull(__0,__1,__2,__3));
-    static bool Hurt(Fi_Controller __instance,GKHLLOOEEFN __0,string __1,float __2,int __3)=>Gate(__0,()=>__instance.PlayBeHitAnimation(__0,__1,__2,__3));
-    static bool FightStatus(NFIDHHGKMDC __instance)=>!PerHitParry.Blocked(PerHitParry.running,__instance.Pointer);
-    static bool DebateStatus(LEDJAIBAAJC __instance)=>!PerHitParry.Blocked(PerHitParry.running,__instance.Pointer);
-    static void DamageDone(NFIDHHGKMDC __instance,int __0,int __result){
+    static bool Fly(Fi_Controller __instance,EPLEJJOJJGD __0,float __1)=>Gate(__0,()=>__instance.Fly(__0,__1));
+    static bool Push(Fi_Controller __instance,EPLEJJOJJGD __0,bool __1,float __2,float __3)=>Gate(__0,()=>__instance.PushAndPull(__0,__1,__2,__3));
+    static bool Hurt(Fi_Controller __instance,EPLEJJOJJGD __0,string __1,float __2,int __3)=>Gate(__0,()=>__instance.PlayBeHitAnimation(__0,__1,__2,__3));
+    static bool FightStatus(GPHDJKNBMEJ __instance)=>!PerHitParry.Blocked(PerHitParry.running,__instance.Pointer);
+    static bool DebateStatus(HAJCFDPHNMG __instance)=>!PerHitParry.Blocked(PerHitParry.running,__instance.Pointer);
+    static void DamageDone(GPHDJKNBMEJ __instance,int __0,int __result){
         var r=PerHitParry.running;
         if(r==null || !PerHitParry.Valid(r.plan) || __result<=0 || __0<=0)return;
         var p=r.plan;var attr=__instance.Pointer;

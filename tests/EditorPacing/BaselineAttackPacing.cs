@@ -15,14 +15,14 @@ internal static class BaselineAttackPacing
     internal static void Install(Harmony h){
         h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller),"LoadAttackAnim"),postfix:new HarmonyMethod(typeof(AttackPacing),nameof(AnimationLoaded)));
         h.Patch(AccessTools.DeclaredMethod(typeof(De_Controller),"LoadAttackAnim"),postfix:new HarmonyMethod(typeof(AttackPacing),nameof(DebateAnimationLoaded)));
-        foreach(string name in new[]{"Update","DGKHPLBKLJB","LDKGPFEBOBD"})
+        foreach(string name in new[]{"Update","HIILMHMMIMA","LDKGPFEBOBD"})
             h.Patch(AccessTools.DeclaredMethod(typeof(GlobalUpdateCtrl),name),postfix:new HarmonyMethod(typeof(AttackPacing),nameof(ApplySpeed)));
     }
     internal static bool Preparing(ImpactTiming.Attack a)=>a!=null && a.Valid() && a.preparing && !a.launchEntered;
     internal static bool BeforeLaunch(ImpactTiming.Attack a){
         if(!DuelCounters.NoDelay){a.preparing=false;a.launchEntered=true;return true;}
         if(a.launchEntered)return true;
-        bool attack=a.debate?a.debateCard?.HFBAJIGHOAF==MMGEDKCCMHH.GANKBONOKGD.Attack:a.fightCard?.HFBAJIGHOAF==KJFOPOCBHBM.CCENIDMDCCN.Attack;
+        bool attack=a.debate?a.debateCard?.DEDODPGACMI==ALGDCHJGFKH.AHJCNIDMBBP.Attack:a.fightCard?.DEDODPGACMI==CPKABDGLLIM.MHPALKEHNBD.Attack;
         if(!attack){a.launchEntered=true;CardLatency.Begin(a);return true;}
         if(!a.preparing){a.preparing=true;a.preparationAt=Time.unscaledTimeAsDouble;}
         double now=Time.unscaledTimeAsDouble,gap=Math.Max(0,now-a.preparationAt);a.preparationAt=now;
@@ -62,10 +62,10 @@ internal static class BaselineAttackPacing
         if(a.quickBasic){
             try{
                 var animation=animations[contactAnimation];
-                var clip=HILPKINAKPL.NGFCCDLMGAN(animation.HIENOINGBCN,0);
+                var clip=CHCELLDCPEF.HCMBCDHBCPN(animation.DJCAONNAOAG,0);
                 var animator=a.fighter.GetAnimator();
                 float rate=animator?Math.Abs(animator.speed):1;
-                if(clip && rate>.0001f)a.quickNativeLead=Math.Max(0,contact-animation.PIJKBOHAMDK)*clip.length/rate;
+                if(clip && rate>.0001f)a.quickNativeLead=Math.Max(0,contact-animation.LEDAKMNAONC)*clip.length/rate;
             }catch(Exception e){DuelCounters.Warn("단타 준비 모션 길이 확인: "+e.Message);}
             ApplySpeed();
             // Loading a clip is not playback: skills can have a preceding wind-up
@@ -78,18 +78,18 @@ internal static class BaselineAttackPacing
     internal static void PlanWarning(ImpactTiming.Attack a){
         if(a==null || a.warningPlanned || a.quickContactPassed || !a.animationLoaded || DuelCounters.WarningLead<=0)return;
         if(a.debate){
-            var anim=a.speech.m_debateAnimation;var events=anim?.DGBOCHKBFJG;if(events==null)return;
+            var anim=a.speech.m_debateAnimation;var events=anim?.PMLBNKPPNIG;if(events==null)return;
             float earliest=float.PositiveInfinity;
-            foreach(var e in events)if(e!=null && e.EBHFFNHELFB && float.IsFinite(e.DHBBBOOGECL))earliest=Math.Min(earliest,e.DHBBBOOGECL);
+            foreach(var e in events)if(e!=null && e.NIBBPLDGFKJ && float.IsFinite(e.FKIMDECKPAD))earliest=Math.Min(earliest,e.FKIMDECKPAD);
             if(!float.IsFinite(earliest))return;
             a.warningPlanned=true;a.firstContactAnimation=a.speech.m_curAnimationIndex;a.firstContactTime=earliest;a.requestedWarning=DuelCounters.WarningLead;
             return;
         }
         var list=a.fight.m_listBattleAnimation;if(list==null || list.Count==0)return;
         for(int i=0;i<Math.Min(256,list.Count);i++){
-            var anim=list[i];var events=anim?.DGBOCHKBFJG;if(events==null)continue;
+            var anim=list[i];var events=anim?.PMLBNKPPNIG;if(events==null)continue;
             float earliest=float.PositiveInfinity;
-            foreach(var e in events)if(e!=null && PerHitParry.IsParryContact(a,i,e.DHBBBOOGECL) && float.IsFinite(e.DHBBBOOGECL))earliest=Math.Min(earliest,e.DHBBBOOGECL);
+            foreach(var e in events)if(e!=null && PerHitParry.IsParryContact(a,i,e.FKIMDECKPAD) && float.IsFinite(e.FKIMDECKPAD))earliest=Math.Min(earliest,e.FKIMDECKPAD);
             if(!float.IsFinite(earliest))continue;
             a.warningPlanned=true;a.firstContactAnimation=i;a.firstContactTime=earliest;a.requestedWarning=DuelCounters.WarningLead;
             return;
@@ -135,8 +135,8 @@ internal static class BaselineAttackPacing
             if(now-traceAt>=60){traceAt=now;traceCount=0;}
             if(traceCount++>=120)return;
             string path=System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath,"DuelCounters-pacing.log");
-            
-            CombatLog.Write(path,262144,DateTime.Now.ToString("s")+$" {phase} actor={a.fighter?.GetName()} card={a.fightCard?.OJPECMNINNA} single={a.quickBasic} checked={a.quickBasicChecked} lead={a.quickNativeLead:F4} cap={SingleCap(a):F4} scale={Time.timeScale:F3} elapsed={now-a.quickLoadedAt:F4} clip={a.fight?.m_curAnimationIndex} strikeClip={a.quickContactAnimation} strikeTime={a.quickContactTime:F4} clockReady={a.clipClock?.ready} targets={Fi_Controller.m_listTargetHero?.Count} passed={a.quickContactPassed}"+Environment.NewLine);
+
+            CombatLog.Write(path,262144,DateTime.Now.ToString("s")+$" {phase} actor={a.fighter?.GetName()} card={a.fightCard?.GNBJMIDPNMF} single={a.quickBasic} checked={a.quickBasicChecked} lead={a.quickNativeLead:F4} cap={SingleCap(a):F4} scale={Time.timeScale:F3} elapsed={now-a.quickLoadedAt:F4} clip={a.fight?.m_curAnimationIndex} strikeClip={a.quickContactAnimation} strikeTime={a.quickContactTime:F4} clockReady={a.clipClock?.ready} targets={Fi_Controller.m_listTargetHero?.Count} passed={a.quickContactPassed}"+Environment.NewLine);
         }catch{}
 #endif
     }

@@ -1,16 +1,16 @@
 {
   "name": "HeroesVowParry",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "modules": [
     {
       "name": "DuelCounters",
       "file": "dist/DuelCounters.dll",
-      "sha256": "09089B67DC7F08780E03E1E3E8F263A4363D8DD870138DF9BFEE026B933F8EF9"
+      "sha256": "0C7C781BC89D2C7EBCDA6F50D983932E62AF328CDB4E93BCC06E75D2A949D59B"
     },
     {
       "name": "DodgeLimit",
       "file": "dist/DodgeLimit.dll",
-      "sha256": "B8265AE6D344186EC7827EFEE63D7510A09CF2581B9969BDDA4B04CF58FBCAA3"
+      "sha256": "7421F2BFE305165602F31D75DA891C2195C32D029C9A70D2D06D372E935B1AA1"
     }
   ],
   "loader": {
@@ -20,7 +20,12 @@
   },
   "updater": {
     "file": "dist/ParryAutoUpdate.dll",
-    "sha256": "49543A9DE19A88922779F4712ED4A6226495E5C8B0704410C07FB91A4DE4E112",
+    "sha256": "68F3FA7BFF6094F4C170C733BAF40DAEC764FF9F8A94A3F8885AE903AC20F448",
     "defaultEnabled": true
-  }
+  },
+  "requiredApiNames": [
+    "FDJBDOAONLG",
+    "PINJNOCABLN",
+    "BKHCODLOGPI"
+  ]
 }

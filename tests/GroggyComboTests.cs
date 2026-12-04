@@ -22,16 +22,16 @@ class GroggyComboTests {
   var a=new ImpactTiming.Attack();a.strikes.analysed=true;a.strikes.steps.Add(new());C(!PerHitParry.GroggyCombo(a),"Single attack classified combo");
   a=new();a.strikes.analysed=true;a.strikes.steps.Add(new());for(int i=0;i<12;i++)a.strikes.steps.Add(new(){nativeOnly=true});C(!PerHitParry.GroggyCombo(a),"AOE victims classified combo");
   a=new();a.strikes.analysed=true;a.strikes.steps.Add(new());a.strikes.steps.Add(new());C(PerHitParry.GroggyCombo(a),"Authored combo missed");a.strikes.steps.Clear();C(PerHitParry.GroggyCombo(a),"Classification not cached");
-  a=new(){debate=true,speech=new(){m_debateAnimation=new()}};a.speech.m_debateAnimation.DGBOCHKBFJG.Add(new(){EBHFFNHELFB=true,DHBBBOOGECL=.5f});a.speech.m_debateAnimation.DGBOCHKBFJG.Add(new(){EBHFFNHELFB=true,DHBBBOOGECL=.5f});C(!PerHitParry.GroggyCombo(a),"Same-time debate targets classified combo");
-  a=new(){debate=true,speech=new(){m_debateAnimation=new()}};a.speech.m_debateAnimation.DGBOCHKBFJG.Add(new(){EBHFFNHELFB=true,DHBBBOOGECL=.5f});a.speech.m_debateAnimation.DGBOCHKBFJG.Add(new(){EBHFFNHELFB=true,DHBBBOOGECL=.75f});C(PerHitParry.GroggyCombo(a),"Debate combo missed");
+  a=new(){debate=true,speech=new(){m_debateAnimation=new()}};a.speech.m_debateAnimation.PMLBNKPPNIG.Add(new(){NIBBPLDGFKJ=true,FKIMDECKPAD=.5f});a.speech.m_debateAnimation.PMLBNKPPNIG.Add(new(){NIBBPLDGFKJ=true,FKIMDECKPAD=.5f});C(!PerHitParry.GroggyCombo(a),"Same-time debate targets classified combo");
+  a=new(){debate=true,speech=new(){m_debateAnimation=new()}};a.speech.m_debateAnimation.PMLBNKPPNIG.Add(new(){NIBBPLDGFKJ=true,FKIMDECKPAD=.5f});a.speech.m_debateAnimation.PMLBNKPPNIG.Add(new(){NIBBPLDGFKJ=true,FKIMDECKPAD=.75f});C(PerHitParry.GroggyCombo(a),"Debate combo missed");
   Console.WriteLine($"PASS {checks} fractional groggy, mixed hits, duplicate contacts, bar, recovery and classification checks.");
  }
 }
 namespace Vow.Counters {
  internal static class ImpactTiming {internal sealed class Attack {internal bool debate;internal Speech speech;internal PerHitParry.Plan strikes=new();}}
  internal sealed class Speech {internal Animation m_debateAnimation;}
- internal sealed class Animation {internal List<Event> DGBOCHKBFJG=new();}
- internal sealed class Event {internal bool EBHFFNHELFB;internal float DHBBBOOGECL;}
+ internal sealed class Animation {internal List<Event> PMLBNKPPNIG=new();}
+ internal sealed class Event {internal bool NIBBPLDGFKJ;internal float FKIMDECKPAD;}
  internal static partial class PerHitParry {
   internal sealed class Step {internal bool nativeOnly;}
   internal sealed class Plan {internal bool analysed,groggyComboKnown,groggyCombo;internal List<Step> steps=new();}

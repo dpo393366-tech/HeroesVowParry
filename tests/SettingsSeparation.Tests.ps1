@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$GameDir,[string]$ConvenienceDll='')
+﻿param([Parameter(Mandatory=$true)][string]$GameDir,[string]$ConvenienceDll='')
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot
 Add-Type -Path (Join-Path $GameDir 'BepInEx/core/Mono.Cecil.dll')

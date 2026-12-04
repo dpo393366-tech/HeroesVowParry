@@ -21,6 +21,10 @@ class UpdaterTests {
   var previous=new Payload{version="2.0.0",modules=Engine.Names.Select(n=>new Module{name=n,sha256=Engine.Hash(File.ReadAllBytes(Path.Combine(old,n+".dll")))}).ToArray()};
   var next=new Payload{version=JsonDocument.Parse(File.ReadAllText(Path.Combine(repo,"manifest.json"))).RootElement.GetProperty("version").GetString(),modules=Engine.Names.Select(n=>new Module{name=n,sha256=Engine.Hash(File.ReadAllBytes(Path.Combine(repo,"dist",n+".dll")))}).ToArray()};
   void Reset(){foreach(var n in Engine.Names){Directory.CreateDirectory(Path.GetDirectoryName(Dest(n)));File.Copy(Path.Combine(old,n+".dll"),Dest(n),true);}}
+  Check(!Engine.GameCompatible(root),"Missing metadata accepted");
+  var metadata=Path.Combine(root,"ThreeKingdom_Data/il2cpp_data/Metadata/global-metadata.dat");Directory.CreateDirectory(Path.GetDirectoryName(metadata));
+  File.WriteAllText(metadata,"old game");Check(!Engine.GameCompatible(root),"Old APIs accepted");
+  File.WriteAllText(metadata,"\0FDJBDOAONLG\0PINJNOCABLN\0BKHCODLOGPI\0");Check(Engine.GameCompatible(root),"Current APIs rejected");
   Reset();var marker=Path.Combine(root,"BepInEx","patchers","HeroesVowParry","owner.json");Directory.CreateDirectory(Path.GetDirectoryName(marker));File.WriteAllText(marker,JsonSerializer.Serialize(previous));
   Check(Engine.OwnedInstallation(root),"Original standalone ownership");
   var cfg=Path.Combine(root,"BepInEx","settings.cfg");File.WriteAllText(cfg,"user-settings");var zip=Zip(next,Path.Combine(repo,"dist"));var hash=Engine.Hash(zip);
@@ -36,7 +40,7 @@ class UpdaterTests {
   File.WriteAllText(Path.Combine(cache,"pending.json"),JsonSerializer.Serialize(new Journal{folder="ParryAuto-test",modules=previous.modules}));File.Copy(Path.Combine(repo,"dist","DuelCounters.dll"),Dest("DuelCounters"),true);
   Engine.Recover(root,_=>{});Check(Engine.InstalledMatches(root,previous),"Interrupted transaction not restored");Check(!File.Exists(Path.Combine(cache,"pending.json")),"Journal left behind");
   Reject(()=>Engine.SafePath(root,Path.Combine(root,"..","outside")),"Path escape allowed");
-  var release=Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new{draft=false,prerelease=false,assets=new[]{new{name="HeroesVowParry-update.zip",browser_download_url=Engine.DownloadPrefix+"v"+next.version+"/HeroesVowParry-update.zip",digest="sha256:"+hash}}}));
+  var release=Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new{draft=false,prerelease=false,assets=new[]{new{name="HeroesVowParry-update-api2.zip",browser_download_url=Engine.DownloadPrefix+"v"+next.version+"/HeroesVowParry-update-api2.zip",digest="sha256:"+hash}}}));
   Check(Engine.ReadRelease(release).hash==hash,"GitHub metadata parse");Reject(()=>Engine.ReadRelease(Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(release).Replace(Engine.DownloadPrefix,"https://untrusted.example/"))),"Foreign host allowed");
   using(var client=new HttpClient(new Handler())){
    Check(Engine.Get(client,"https://example.test",4,CancellationToken.None).GetAwaiter().GetResult().Length==4,"HTTP read");

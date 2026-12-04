@@ -67,7 +67,7 @@ internal static class MartialTurnFrequency
         if(depth==0){schedule=null;return;}
         var units=Fi_Controller.m_listHero;if(units==null||units.Count<2){schedule=null;return;}
         var order=new List<IntPtr>();var enemies=new HashSet<IntPtr>();
-        foreach(var unit in units){if(unit==null){schedule=null;return;}order.Add(unit.Pointer);if(unit.GetAttribute()?.IBLKPJDLABN==FMHEOPMKFJB.Enemy)enemies.Add(unit.Pointer);}
+        foreach(var unit in units){if(unit==null){schedule=null;return;}order.Add(unit.Pointer);if(unit.GetAttribute()?.MDCFKOCMANF==KOCEDLMAGHL.Enemy)enemies.Add(unit.Pointer);}
         foreach(var stale in turnRemainders.Keys.Where(id=>!enemies.Contains(id)).ToArray())turnRemainders.Remove(stale);
         schedule=PlanFractional(order,id=>enemies.Contains(id),frequency.Value,turnRemainders);controller=__instance.Pointer;
         // The native round boundary itself selects physical slot zero immediately
@@ -77,7 +77,7 @@ internal static class MartialTurnFrequency
     static void Before(Fi_Controller __instance,out bool __state){
         depth++;__state=true;
         var units=Fi_Controller.m_listHero;
-        if(units==null||units.Count<2||Fi_Controller.CJKNCEOMJNL>0||!Fi_Controller.m_isInBattle||Fi_Controller.m_isEnd)return;
+        if(units==null||units.Count<2||Fi_Controller.ECIACDJEFNJ>0||!Fi_Controller.m_isInBattle||Fi_Controller.m_isEnd)return;
         if(controller!=__instance.Pointer){schedule=null;return;}
         if(schedule==null)return;
         // Preserve the completed round's plan when switched off midway. A new

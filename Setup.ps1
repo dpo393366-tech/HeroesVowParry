@@ -38,6 +38,14 @@ if(Test-Path -LiteralPath $ownerPath){$existing+=Get-Item -LiteralPath $ownerPat
 if($Action -eq 'Remove' -and !$existing.Count){Write-Host '패링·회피 제한 DLL이 설치되어 있지 않습니다.';return}
 $plan=@();$stage=Join-Path ([IO.Path]::GetTempPath()) ('HeroesVowParry-'+[Guid]::NewGuid().ToString('N'))
 if($Action -eq 'Install'){
+    if($manifest.requiredApiNames){
+        $metadata=Join-Path $GameDir 'ThreeKingdom_Data/il2cpp_data/Metadata/global-metadata.dat'
+        $apiText=if(Test-Path -LiteralPath $metadata){[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($metadata))}else{''}
+        foreach($name in $manifest.requiredApiNames){
+            if(!$apiText.Contains(([string][char]0)+$name+([string][char]0))){throw '현재 게임에 필요한 기능 연결이 없습니다. 게임을 업데이트한 뒤 설치하세요. 기존 모드와 설정은 변경하지 않았습니다.'}
+        }
+        $apiText=$null
+    }
     # Version and existing DLL hash equality are not installation gates.
     # Only package integrity is checked, never the user's game/mod equality.
     foreach($module in $manifest.modules){

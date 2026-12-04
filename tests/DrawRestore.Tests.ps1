@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot
 $out=Join-Path $repo 'bin/draw-tests'
 New-Item -ItemType Directory -Path $out -Force | Out-Null

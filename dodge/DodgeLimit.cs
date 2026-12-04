@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Vow.Dodge;
 
-[BepInPlugin("local.heroesvow.dodgelimit","Dodge limit and streak guard","1.1.0")]
+[BepInPlugin("local.heroesvow.dodgelimit","Dodge limit and streak guard","1.1.1")]
 public sealed class DodgeLimit:BasePlugin
 {
     internal static DodgeLimit Mod;
@@ -18,7 +18,7 @@ public sealed class DodgeLimit:BasePlugin
     static bool warned;
     public static string LoadError="";
     sealed class Frame{
-        internal Fi_Controller.FMHMOHIGKCA routine;
+        internal Fi_Controller.NLCILENLPFJ routine;
         internal IntPtr defender;
         internal int accuracy,evade;
         internal bool ready,recorded;
@@ -34,67 +34,67 @@ public sealed class DodgeLimit:BasePlugin
         var h=new Harmony("local.heroesvow.dodgelimit");
         AddComponent<DodgePanel>();
         try{
-            h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller.FMHMOHIGKCA),"MoveNext"),prefix:P(nameof(Enter)),finalizer:P(nameof(Leave)));
-            h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"OCANHOIMGLN"),postfix:P(nameof(Evade)));
-            h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"DNMHDJJMIJA"),postfix:P(nameof(Decision)));
+            h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller.NLCILENLPFJ),"MoveNext"),prefix:P(nameof(Enter)),finalizer:P(nameof(Leave)));
+            h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"DGKCKMKLCDK"),postfix:P(nameof(Evade)));
+            h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"KPEBHHBEDGD"),postfix:P(nameof(Decision)));
             h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller),"TriggerBuff"),prefix:P(nameof(Outcome)));
-            h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller.JFBIHELODLP),"MoveNext"),prefix:P(nameof(BeforeDamage)),postfix:P(nameof(HitResolved)));
+            h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller.CNADMJPPJAL),"MoveNext"),prefix:P(nameof(BeforeDamage)),postfix:P(nameof(HitResolved)));
             foreach(var name in new[]{"StartBattle","EndBattle","QuitBattle"})h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller),name),prefix:P(nameof(Clear)));
-            h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"LEJICHHIEGH"),postfix:P(nameof(Joining)));
+            h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"KAOFACMKFDJ"),postfix:P(nameof(Joining)));
             Log.LogInfo($"회피 제한 준비 완료: 최대 {Ceiling.Value}%, 연속 {Consecutive.Value}회 후 회피 불가. F11에서 조절.");
         }catch(Exception ex){h.UnpatchSelf();LoadError="회피 제한 초기화 실패 · 게임 구조 확인 필요";Log.LogWarning(LoadError+": "+ex);}
     }
     static HarmonyMethod P(string name)=>new(typeof(DodgeLimit),name);
     static void Clear(){rules.Clear();}
-    static void Joining(NFIDHHGKMDC __instance)=>rules.Forget(__instance.Pointer);
-    static void Enter(Fi_Controller.FMHMOHIGKCA __instance,out Frame __state){
+    static void Joining(GPHDJKNBMEJ __instance)=>rules.Forget(__instance.Pointer);
+    static void Enter(Fi_Controller.NLCILENLPFJ __instance,out Frame __state){
         __state=frame;frame=Enabled.Value?new Frame{routine=__instance}:null;
     }
     static void Leave(Frame __state){frame=__state;}
-    static bool IsTarget(NFIDHHGKMDC a){
+    static bool IsTarget(GPHDJKNBMEJ a){
         var target=frame?.routine?._cellTarget_5__14;
         return Enabled.Value && target!=null && a!=null && target.GetAttribute()?.Pointer==a.Pointer;
     }
     static void Error(Exception e){if(!warned){warned=true;Mod.Log.LogWarning("회피 제한 판정 실패: "+e);}}
-    static void Evade(NFIDHHGKMDC __instance,bool __0,ref int __result){
+    static void Evade(GPHDJKNBMEJ __instance,bool __0,ref int __result){
         try{
             if(__0 || !IsTarget(__instance) || Fi_Controller.m_curHero==null)return;
             var f=frame;
-            f.accuracy=Fi_Controller.m_curHero.GetAttribute().OICDHNHGPHP(false);
+            f.accuracy=Fi_Controller.m_curHero.GetAttribute().MEIAMEMIHEG(false);
             f.evade=__result;f.defender=__instance.Pointer;f.ready=true;f.recorded=false;
             // Force the native random branch to reach its final dodge check. Only this
             // synchronous target evaluation changes; UI values and saved stats do not.
             __result=unchecked(f.accuracy-100);
         }catch(Exception e){Error(e);}
     }
-    static void Decision(NFIDHHGKMDC __instance,ref bool __result){
+    static void Decision(GPHDJKNBMEJ __instance,ref bool __result){
         try{
             var f=frame;
             if(f==null || !f.ready || f.defender!=__instance.Pointer || !IsTarget(__instance))return;
-            int native=DodgeRules.NativePercent(f.accuracy,f.evade,GLIJMELMEHI.BOJHKIIJLLG,__instance.MCMCPMECLJH(),__result);
+            int native=DodgeRules.NativePercent(f.accuracy,f.evade,KOGPOGOOCEH.JHECKGANLAN,__instance.OAMOJMHFGBL(),__result);
             int percent=DodgeRules.CappedPercent(native,Ceiling.Value,rules.MustHit(f.defender,Consecutive.Value));
-            __result=percent>0 && DodgeRules.Roll(percent,AOHIBKLOAEI.FBBNHMFIKCM(0,100));
+            __result=percent>0 && DodgeRules.Roll(percent,JGPEBEJLCDM.KADAJKJFGKI(0,100));
         }catch(Exception e){__result=false;Error(e);}
     }
-    static void Outcome(GKHLLOOEEFN __1,LADIINNDGLB __2){
+    static void Outcome(EPLEJJOJJGD __1,NHIGEMJCIGD __2){
         try{
             var f=frame;
             if(f==null || !f.ready || f.recorded || __1==null || __1.GetAttribute()?.Pointer!=f.defender)return;
-            if(__2!=LADIINNDGLB.t_be_dodge)return;
+            if(__2!=NHIGEMJCIGD.t_be_dodge)return;
             f.recorded=true;rules.Record(f.defender,true);
         }catch(Exception e){Error(e);}
     }
-    static void BeforeDamage(Fi_Controller.JFBIHELODLP __instance,out bool __state){__state=__instance.__1__state==0;}
+    static void BeforeDamage(Fi_Controller.CNADMJPPJAL __instance,out bool __state){__state=__instance.__1__state==0;}
     static void HitResolved(bool __state,bool __runOriginal){
         try{
             // A pre-animation "hit" can still be parried later. Reset only when the
             // actual damage iterator runs, never while the counter mod is holding it.
             if(!Enabled.Value || !__state || !__runOriginal)return;
             var card=Fi_Controller.m_tmpCard??Fi_Controller.m_curCard;
-            if(card?.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack)return;
-            var targets=Fi_Controller.FPGNHJGOCGJ??Fi_Controller.m_listTargetHero;
+            if(card?.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack)return;
+            var targets=Fi_Controller.KJIPDGOEILA??Fi_Controller.m_listTargetHero;
             if(targets==null)return;
-            foreach(var t in targets){var a=t?.GetAttribute();if(a!=null && !a.EDJIDCFHLOP)rules.Record(a.Pointer,false);}
+            foreach(var t in targets){var a=t?.GetAttribute();if(a!=null && !a.ODLGMHJABEI)rules.Record(a.Pointer,false);}
         }catch(Exception e){Error(e);}
     }
 }

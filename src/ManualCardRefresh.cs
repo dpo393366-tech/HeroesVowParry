@@ -10,7 +10,7 @@ internal static class ManualCardRefresh {
         try{
             if(!Application.isFocused||Time.timeScale<=0||!Panel.InputAllowed||BattleModal.Visible||UI_LoadUI.m_isLoading||
                 !Fi_Controller.m_isInBattle||Fi_Controller.m_isEnd||Fi_Controller.m_autoBattle||
-                Fi_Controller.m_curPhase!=Fi_Controller.NHCOMCJKABH.play){stable=false;return;}
+                Fi_Controller.m_curPhase!=Fi_Controller.OFGFLLIJCOO.play){stable=false;return;}
             // Native Update supplies the live controller. get_Instance is a
             // factory, not a passive lookup; never invoke it from a UI watchdog.
             var f=__instance;var ui=Fi_Controller.m_battleUI;var h=Fi_Controller.m_curHero;
@@ -18,8 +18,8 @@ internal static class ManualCardRefresh {
                 Fi_Controller.m_isChoosingVictim||Fi_Controller.m_isChoosingDes||Fi_Controller.m_curCard!=null||
                 Fi_Controller.m_hasSetMoveDes||Fi_Controller.m_isPlayerMoving||
                 (f.m_listEventIndex?.Count??0)>0||(f.m_listEventTime?.Count??0)>0||(f.m_listPushing?.Count??0)>0||
-                !h.GetAttribute().OFICDHGKHAF()||ui.m_npcCtrl?.Pointer!=h.Pointer||PerHitParry.PendingSettlement(ImpactTiming.Current(false))){stable=false;return;}
-            if(!stable||actor!=h.Pointer||round!=f.AHDOJFHBBFJ||order!=f.m_curOrder){stable=true;actor=h.Pointer;round=f.AHDOJFHBBFJ;order=f.m_curOrder;return;}
+                !h.GetAttribute().DHMEFPEICGH()||ui.m_npcCtrl?.Pointer!=h.Pointer||PerHitParry.PendingSettlement(ImpactTiming.Current(false))){stable=false;return;}
+            if(!stable||actor!=h.Pointer||round!=f.NNFLBAEGJFN||order!=f.m_curOrder){stable=true;actor=h.Pointer;round=f.NNFLBAEGJFN;order=f.m_curOrder;return;}
             var cards=ui.m_listZCard;if(cards==null||cards.Count==0)return;
             int before=0;foreach(var c in cards)if(c&&c.m_button&&c.m_button.interactable)before++;
             if(before>0)return;

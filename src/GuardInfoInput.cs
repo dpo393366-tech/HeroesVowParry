@@ -11,14 +11,14 @@ internal static class GuardInfoInput {
         if(Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd){
             var a=ImpactTiming.Current(false);
             return (Fi_Controller.m_isLaunchingAttack||(a!=null&&a.Valid()&&!a.motionFinished&&!a.cancelled)) &&
-                Fi_Controller.m_curHero?.GetAttribute()?.IBLKPJDLABN==FMHEOPMKFJB.Enemy &&
-                Fi_Controller.m_curCard?.HFBAJIGHOAF==KJFOPOCBHBM.CCENIDMDCCN.Attack;
+                Fi_Controller.m_curHero?.GetAttribute()?.MDCFKOCMANF==KOCEDLMAGHL.Enemy &&
+                Fi_Controller.m_curCard?.DEDODPGACMI==CPKABDGLLIM.MHPALKEHNBD.Attack;
         }
         if(De_Controller.m_isInDebate){
             var a=ImpactTiming.Current(true);
             return (De_Controller.m_isLaunchingAttack||(a!=null&&a.Valid()&&!a.motionFinished&&!a.cancelled)) &&
-                De_Controller.m_curHero?.m_debateAttribute?.IBLKPJDLABN==FMHEOPMKFJB.Enemy &&
-                De_Controller.m_curCard?.HFBAJIGHOAF==MMGEDKCCMHH.GANKBONOKGD.Attack;
+                De_Controller.m_curHero?.m_debateAttribute?.MDCFKOCMANF==KOCEDLMAGHL.Enemy &&
+                De_Controller.m_curCard?.DEDODPGACMI==ALGDCHJGFKH.AHJCNIDMBBP.Attack;
         }
         return false;
     }
@@ -28,7 +28,7 @@ internal static class GuardInfoInput {
         bool down=Input.GetMouseButtonDown(1),held=Input.GetMouseButton(1),up=Input.GetMouseButtonUp(1);
         if(down){
             owned=false;release=-1;
-            if(Panel.InputAllowed&&Application.isFocused&&Time.timeScale>0&&!FICFPEHAJNJ.ODIOKGGBKEI&&!UI_BattlePreviewUI.m_isOpen&&!BattleModal.Visible){
+            if(Panel.InputAllowed&&Application.isFocused&&Time.timeScale>0&&!PHGCCAEHCHB.OGIOBCKDKHO&&!UI_BattlePreviewUI.m_isOpen&&!BattleModal.Visible){
                 try{owned=Incoming();}catch{owned=false;}
                 if(owned&&(++notes<=32||notes%60==0))DuelCounters.StabilityNote("Guard RMB reserved through release; native detail popup suppressed for incoming attack.");
             }

@@ -50,7 +50,7 @@ internal static class AttackClipClock
         }catch(Exception e){c.ready=true;DuelCounters.Warn("공격 동작 시계 확인: "+e.Message);return c.allowed=true;}
     }
     internal static bool Ready(int frames,bool matches,bool transition)=>frames>=2 && matches && !transition;
-    // Native HIECIGKMAFE uses modes 0/1 to move the target toward the attacker;
+    // Native BJBLILECMMC uses modes 0/1 to move the target toward the attacker;
     // 2/3 push it away, 4 launches it. A non-damaging setup pull is not a strike.
     internal static bool Contact(bool damage,bool reaction,bool movement,int mode)=>
         damage || (reaction && !(movement && (mode==0||mode==1)));

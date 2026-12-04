@@ -32,9 +32,9 @@ internal static class PerHitParry
         internal bool groggyComboKnown,groggyCombo;
         internal Step activeStep;
         internal float inputRemaining=-1,inputBudget;
-        internal GKHLLOOEEFN recoilVictim;
+        internal EPLEJJOJJGD recoilVictim;
         internal bool recoilDone,cardCounted,cardParried;
-        internal GKHLLOOEEFN firstGuard;
+        internal EPLEJJOJJGD firstGuard;
     }
     internal sealed class Receipt
     {
@@ -42,7 +42,7 @@ internal static class PerHitParry
         internal Step step;
         internal bool ran;
         internal double createdAt;
-        internal Il2CppSystem.Collections.Generic.List<GKHLLOOEEFN> targets;
+        internal Il2CppSystem.Collections.Generic.List<EPLEJJOJJGD> targets;
     }
     static readonly Dictionary<IntPtr,Receipt> receipts=new();
     internal static Receipt running;
@@ -51,19 +51,19 @@ internal static class PerHitParry
     internal struct NativeState {
         internal bool entered,swapped;internal Receipt previous,receipt;
         internal ImpactTiming.Attack previousOwner;
-        internal Il2CppSystem.Collections.Generic.List<GKHLLOOEEFN> targets;
+        internal Il2CppSystem.Collections.Generic.List<EPLEJJOJJGD> targets;
     }
     internal static bool Enabled=>DuelCounters.PerStrike || DuelCounters.NoDelay;
     internal static bool Busy(ImpactTiming.Attack a)=>a?.strikes?.busy==true && a.Valid();
 
     internal static void Install(Harmony h)
     {
-        foreach(string name in new[]{"HIECIGKMAFE","KBIBAIIJAAP","DHMMNDHAEFF"})
+        foreach(string name in new[]{"BJBLILECMMC"})
             h.Patch(AccessTools.DeclaredMethod(typeof(Fi_Controller),name),prefix:new HarmonyMethod(typeof(PerHitParry),nameof(Event)),finalizer:new HarmonyMethod(typeof(PerHitParry),nameof(EventEnd)));
-        h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"GOGFJJDCOOF"),prefix:new HarmonyMethod(typeof(PerHitParry),nameof(FightDamage)));
-        h.Patch(AccessTools.DeclaredMethod(typeof(LEDJAIBAAJC),"GOGFJJDCOOF"),prefix:new HarmonyMethod(typeof(PerHitParry),nameof(DebateDamage)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"ABLFMJNHOGL"),prefix:new HarmonyMethod(typeof(PerHitParry),nameof(FightDamage)));
+        h.Patch(AccessTools.DeclaredMethod(typeof(HAJCFDPHNMG),"ABLFMJNHOGL"),prefix:new HarmonyMethod(typeof(PerHitParry),nameof(DebateDamage)));
         ContactEffects.Install(h);
-        foreach(var t in new[]{typeof(Fi_Controller.JFBIHELODLP),typeof(De_Controller.BIODLKHOIFE)})
+        foreach(var t in new[]{typeof(Fi_Controller.CNADMJPPJAL),typeof(De_Controller.HPNHEDCGKKP)})
             h.Patch(AccessTools.DeclaredMethod(t,"MoveNext"),prefix:new HarmonyMethod(typeof(PerHitParry),nameof(NativeScope)){priority=Priority.Last},
                 finalizer:new HarmonyMethod(typeof(PerHitParry),nameof(NativeEnd)));
     }
@@ -84,13 +84,13 @@ internal static class PerHitParry
             if(contacts==0)return false;
             p.groggyCombo=contacts>1;
         }else{
-            var events=a.speech?.m_debateAnimation?.DGBOCHKBFJG;
+            var events=a.speech?.m_debateAnimation?.PMLBNKPPNIG;
             if(events==null)return false;
             bool have=false;float first=0;
             for(int i=0;i<Math.Min(4096,events.Count);i++){
-                var e=events[i];if(e==null||!e.EBHFFNHELFB||!float.IsFinite(e.DHBBBOOGECL))continue;
-                if(!have){have=true;first=e.DHBBBOOGECL;}
-                else if(!StrikeLedger.SameTime(first,e.DHBBBOOGECL)){p.groggyCombo=true;break;}
+                var e=events[i];if(e==null||!e.NIBBPLDGFKJ||!float.IsFinite(e.FKIMDECKPAD))continue;
+                if(!have){have=true;first=e.FKIMDECKPAD;}
+                else if(!StrikeLedger.SameTime(first,e.FKIMDECKPAD)){p.groggyCombo=true;break;}
             }
             if(!have)return false;
         }
@@ -108,14 +108,14 @@ internal static class PerHitParry
         // native packet fallback and cannot leave a wait for a nonexistent event.
         var steps=new List<Step>();var map=new Dictionary<IntPtr,Step>();
         for(int i=0;i<animations.Count;i++){
-            var events=animations[i]?.DGBOCHKBFJG;if(events==null)continue;
+            var events=animations[i]?.PMLBNKPPNIG;if(events==null)continue;
             foreach(var e in events){
                 if(++scanned>4096)return;
-                if(e==null || !AttackClipClock.Contact(e.EBHFFNHELFB,e.GHEGCDIKHDI,e.GLBFOMGOIIO,e.MFAPFHKKMOK) || !float.IsFinite(e.DHBBBOOGECL))continue;
+                if(e==null || !AttackClipClock.Contact(e.NIBBPLDGFKJ,e.BJCILGDCBPC,e.GGPNECJLJFN,e.PHBEBJEKPON) || !float.IsFinite(e.FKIMDECKPAD))continue;
                 Step step=null;
-                foreach(var candidate in steps)if(candidate.animation==i && StrikeLedger.SameTime(candidate.time,e.DHBBBOOGECL)){step=candidate;break;}
-                if(step==null){if(steps.Count>=128)return;step=new Step{animation=i,time=e.DHBBBOOGECL};steps.Add(step);}
-                step.damage|=e.EBHFFNHELFB;map[e.Pointer]=step;
+                foreach(var candidate in steps)if(candidate.animation==i && StrikeLedger.SameTime(candidate.time,e.FKIMDECKPAD)){step=candidate;break;}
+                if(step==null){if(steps.Count>=128)return;step=new Step{animation=i,time=e.FKIMDECKPAD};steps.Add(step);}
+                step.damage|=e.NIBBPLDGFKJ;map[e.Pointer]=step;
             }
         }
         steps.Sort((x,y)=>x.animation!=y.animation?x.animation.CompareTo(y.animation):x.time.CompareTo(y.time));
@@ -147,7 +147,7 @@ internal static class PerHitParry
         p.steps.AddRange(steps);foreach(var e in map)p.events.Add(e.Key,e.Value);
         p.aggregate=aggregate;p.analysed=true;
         RealtimeParry.Audit(p.attack,"parry-plan",$"contacts={steps.Count} aggregate={aggregate} damageGroups={damageEvents} reactionTail={tailContacts}");
-        CombatTrace.Event($"strike plan card={p.attack.fightCard?.OJPECMNINNA} contacts={steps.Count} aggregate={aggregate}");
+        CombatTrace.Event($"strike plan card={p.attack.fightCard?.GNBJMIDPNMF} contacts={steps.Count} aggregate={aggregate}");
     }
     // Every warning must refer to a contact the resolver can actually parry.
     // Cosmetic impacts after the final packet inherit its reaction result;
@@ -167,19 +167,19 @@ internal static class PerHitParry
         if(p.steps.Count!=1)return false;
         animation=p.steps[0].animation;time=p.steps[0].time;return true;
     }
-    static void Event(Fi_Controller __instance,PKLOJNCAOND __0,out ContactEffects.Context __state)
+    static void Event(Fi_Controller __instance,GOMGEHNNMNI __0,out ContactEffects.Context __state)
     {
         __state=ContactEffects.Begin();
         if(!Enabled || __0==null)return;
         var a=ImpactTiming.Current(false);
         if(a==null || !a.Valid() || a.cancelled || a.fight?.Pointer!=__instance.Pointer ||
-           a.fightCard?.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack)return;
-        if(IsParryContact(a,__instance.m_curAnimationIndex,__0.DHBBBOOGECL))AttackPacing.Contact(a);
+           a.fightCard?.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack)return;
+        if(IsParryContact(a,__instance.m_curAnimationIndex,__0.FKIMDECKPAD))AttackPacing.Contact(a);
         try{
-            if(__0.EBHFFNHELFB || __0.GHEGCDIKHDI)RealtimeParry.ContactCue(a,__instance.m_curAnimationIndex,__0.DHBBBOOGECL);
+            if(__0.NIBBPLDGFKJ || __0.BJCILGDCBPC)RealtimeParry.ContactCue(a,__instance.m_curAnimationIndex,__0.FKIMDECKPAD);
             var p=Get(a);Analyse(p);
             if(p.events.TryGetValue(__0.Pointer,out var step)){Enqueue(p,step);ContactEffects.Set(p,step);}
-            else ContactEffects.Nearest(p,__instance.m_curAnimationIndex,__0.DHBBBOOGECL);
+            else ContactEffects.Nearest(p,__instance.m_curAnimationIndex,__0.FKIMDECKPAD);
         }catch(Exception e){DuelCounters.Warn("타격 시점 확인 실패: "+e.Message);}
     }
     static Exception EventEnd(ContactEffects.Context __state,Exception __exception)=>ContactEffects.EventEnd(__state,__exception);
@@ -311,7 +311,7 @@ internal static class PerHitParry
         }
         return __exception;
     }
-    static bool SameTargets(Il2CppSystem.Collections.Generic.List<GKHLLOOEEFN> a,Il2CppSystem.Collections.Generic.List<GKHLLOOEEFN> b){
+    static bool SameTargets(Il2CppSystem.Collections.Generic.List<EPLEJJOJJGD> a,Il2CppSystem.Collections.Generic.List<EPLEJJOJJGD> b){
         if(a==null || b==null || a.Count!=b.Count)return false;
         for(int i=0;i<a.Count;i++)if(a[i]?.Pointer!=b[i]?.Pointer)return false;
         return true;
@@ -351,7 +351,7 @@ internal static class PerHitParry
         try{CounterEffects.Recoil(a.fight,a.fighter,p.recoilVictim);}
         catch(Exception e){CounterMotion.Reset();DuelCounters.Warn("넉백 연출 복구: "+e.Message);}
     }
-    internal static bool Block(Plan p,Step s,IntPtr attribute,GKHLLOOEEFN victim=null)
+    internal static bool Block(Plan p,Step s,IntPtr attribute,EPLEJJOJJGD victim=null)
     {
         if(EnemyGroggy.IsStunned(p.attack.debate,attribute)||!s.blocked.Add(attribute))return false;
         EnemyGroggy.Record(p.attack,s);
@@ -391,8 +391,8 @@ internal static class PerHitParry
         for(int i=0;i<count;i++)if(p.steps[i].blocked.Contains(attribute))blocked+=share+(i<remainder?1:0);
         return total-(int)blocked;
     }
-    static void FightDamage(NFIDHHGKMDC __instance,ref int __0){__0=Scale(__instance.Pointer,__0,false);}
-    static void DebateDamage(LEDJAIBAAJC __instance,ref int __0){__0=Scale(__instance.Pointer,__0,true);}
+    static void FightDamage(GPHDJKNBMEJ __instance,ref int __0){__0=Scale(__instance.Pointer,__0,false);}
+    static void DebateDamage(HAJCFDPHNMG __instance,ref int __0){__0=Scale(__instance.Pointer,__0,true);}
     internal static void FailOpen(Plan p)
     {
         bool owns=p.attack.Valid();

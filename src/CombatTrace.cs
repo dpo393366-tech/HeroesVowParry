@@ -20,7 +20,7 @@ internal static class CombatTrace
                 prefix:new HarmonyMethod(typeof(CombatTrace),nameof(Before)),
                 postfix:new HarmonyMethod(typeof(CombatTrace),nameof(After)),
                 finalizer:new HarmonyMethod(typeof(CombatTrace),nameof(Fault)));
-        h.Patch(AccessTools.DeclaredMethod(typeof(NFIDHHGKMDC),"GOCFBMPJJKE"),
+        h.Patch(AccessTools.DeclaredMethod(typeof(GPHDJKNBMEJ),"NPIAOPJOLPM"),
             prefix:new HarmonyMethod(typeof(CombatTrace),nameof(DecisionBefore)),
             postfix:new HarmonyMethod(typeof(CombatTrace),nameof(DecisionAfter)),
             finalizer:new HarmonyMethod(typeof(CombatTrace),nameof(Fault)));
@@ -35,24 +35,24 @@ internal static class CombatTrace
         try{
             if(!Fi_Controller.m_isInBattle)return;
             var a=ImpactTiming.Current(false);var actor=Fi_Controller.m_curHero;var attr=actor?.GetAttribute();
-            DuelCounters.StabilityNote($"TRACE {label}: round={fight?.AHDOJFHBBFJ} order={fight?.m_curOrder} phase={Fi_Controller.m_curPhase} actor={actor?.Pointer} AP={attr?.IHOPPBMEAEN} auto={Fi_Controller.m_autoBattle} launch={Fi_Controller.m_isLaunchingAttack} special={Fi_Controller.m_isSpecialAttack} move={Fi_Controller.m_hasSetMoveDes}/{Fi_Controller.m_isPlayerMoving} choice={Fi_Controller.m_isChoosingVictim}/{Fi_Controller.m_isChoosingDes} events={fight?.m_listEventTime?.Count}/{fight?.m_listEventIndex?.Count} context={(a==null?"none":$"{a.GetHashCode()} actor={a.fighter?.Pointer} order={a.order} valid={a.Valid()} started={a.started} done={a.done} cancel={a.cancelled} finished={a.finished}")}");
+            DuelCounters.StabilityNote($"TRACE {label}: round={fight?.NNFLBAEGJFN} order={fight?.m_curOrder} phase={Fi_Controller.m_curPhase} actor={actor?.Pointer} AP={attr?.PDEMNBJGOEO} auto={Fi_Controller.m_autoBattle} launch={Fi_Controller.m_isLaunchingAttack} special={Fi_Controller.m_isSpecialAttack} move={Fi_Controller.m_hasSetMoveDes}/{Fi_Controller.m_isPlayerMoving} choice={Fi_Controller.m_isChoosingVictim}/{Fi_Controller.m_isChoosingDes} events={fight?.m_listEventTime?.Count}/{fight?.m_listEventIndex?.Count} context={(a==null?"none":$"{a.GetHashCode()} actor={a.fighter?.Pointer} order={a.order} valid={a.Valid()} started={a.started} done={a.done} cancel={a.cancelled} finished={a.finished}")}");
         }catch{/* Diagnostics must not alter battle flow. */}
     }
     internal static void Tick(){
         double now=Time.unscaledTimeAsDouble;if(now<next)return;next=now+1;
         try{
             if(!Fi_Controller.m_isInBattle||Fi_Controller.m_isEnd||!Application.isFocused||Time.timeScale<=0){stallKey=null;stableSamples=0;return;}
-            fight=Fi_Controller.EBACHLGLNGD;
+            fight=Fi_Controller.LLKIMGGKPLM;
             var actor=Fi_Controller.m_curHero;var attr=actor?.GetAttribute();
             if(!fight||attr==null)return;
             // A manual player thinking/selecting a card is not a stalled AI turn.
-            bool active=Fi_Controller.m_autoBattle||attr.IBLKPJDLABN!=FMHEOPMKFJB.MySide||Fi_Controller.m_isLaunchingAttack||Fi_Controller.m_curPhase==Fi_Controller.NHCOMCJKABH.end;
-            string key=$"{fight.Pointer}/{fight.AHDOJFHBBFJ}/{fight.m_curOrder}/{actor.Pointer}/{Fi_Controller.m_curPhase}/{attr.IHOPPBMEAEN}/{Fi_Controller.m_curCard?.OJPECMNINNA}/{fight.m_curAnimationIndex}/{Fi_Controller.m_isLaunchingAttack}/{Fi_Controller.m_isSpecialAttack}";
+            bool active=Fi_Controller.m_autoBattle||attr.MDCFKOCMANF!=KOCEDLMAGHL.MySide||Fi_Controller.m_isLaunchingAttack||Fi_Controller.m_curPhase==Fi_Controller.OFGFLLIJCOO.end;
+            string key=$"{fight.Pointer}/{fight.NNFLBAEGJFN}/{fight.m_curOrder}/{actor.Pointer}/{Fi_Controller.m_curPhase}/{attr.PDEMNBJGOEO}/{Fi_Controller.m_curCard?.GNBJMIDPNMF}/{fight.m_curAnimationIndex}/{Fi_Controller.m_isLaunchingAttack}/{Fi_Controller.m_isSpecialAttack}";
             if(!active||key!=stallKey){stallKey=key;stableSamples=0;return;}
             stableSamples++;
             if(stableSamples==8||stableSamples%30==0){
                 var a=ImpactTiming.Current(false);
-                DuelCounters.StabilityNote($"STALL-SNAPSHOT unchanged={stableSamples}s state={key} position={actor.GetTransform()?.position} destination={Fi_Controller.m_moveDes} move={Fi_Controller.m_hasSetMoveDes}/{Fi_Controller.m_isPlayerMoving} reserved={Fi_Controller.m_cardAfterMove?.OJPECMNINNA} events={fight.m_listEventTime?.Count}/{fight.m_listEventIndex?.Count} pushes={fight.m_listPushing?.Count} modal={FICFPEHAJNJ.ODIOKGGBKEI} battleUI={AOHIBKLOAEI.MOPAIPJCNJD==Fi_Controller.m_battleUI?.gameObject} context={(a==null?"none":$"valid={a.Valid()} started={a.started} done={a.done} cancelled={a.cancelled} finished={a.finished} launchDone={a.launchCompleted}")}");
+                DuelCounters.StabilityNote($"STALL-SNAPSHOT unchanged={stableSamples}s state={key} position={actor.GetTransform()?.position} destination={Fi_Controller.m_moveDes} move={Fi_Controller.m_hasSetMoveDes}/{Fi_Controller.m_isPlayerMoving} reserved={Fi_Controller.m_cardAfterMove?.GNBJMIDPNMF} events={fight.m_listEventTime?.Count}/{fight.m_listEventIndex?.Count} pushes={fight.m_listPushing?.Count} modal={PHGCCAEHCHB.OGIOBCKDKHO} battleUI={JGPEBEJLCDM.MCIIPFGAAJG==Fi_Controller.m_battleUI?.gameObject} context={(a==null?"none":$"valid={a.Valid()} started={a.started} done={a.done} cancelled={a.cancelled} finished={a.finished} launchDone={a.launchCompleted}")}");
             }
             if(DuelCounters.VerboseTrace)Event("heartbeat");
         }catch{/* Sampling must never interrupt combat or require verbose hooks. */}

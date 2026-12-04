@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -17,7 +17,7 @@ internal static class ModelVisibilityTrace
     internal static void Tick(){
         if(!DuelCounters.VisibilityTrace || !Fi_Controller.m_isInBattle || Fi_Controller.m_isEnd){samples.Clear();battle=IntPtr.Zero;return;}
         double now=Time.unscaledTimeAsDouble;if(now<next || !Application.isFocused || Time.timeScale<=0)return;next=now+.25;
-        var fight=Fi_Controller.EBACHLGLNGD;if(!fight)return;
+        var fight=Fi_Controller.LLKIMGGKPLM;if(!fight)return;
         if(battle!=fight.Pointer){battle=fight.Pointer;samples.Clear();writes=0;budgetAt=now;}
         if(now-budgetAt>=60){writes=0;budgetAt=now;}
         if(writes>=128)return;
@@ -29,7 +29,7 @@ internal static class ModelVisibilityTrace
             for(int i=0;i<Math.Min(2,count);i++){if(cursor>=count)cursor=0;Observe(actors[cursor++],fight,now);}
         }catch(Exception e){Write("sample-failed "+e.GetType().Name+": "+e.Message);}
     }
-    static void Observe(GKHLLOOEEFN actor,Fi_Controller fight,double now){
+    static void Observe(EPLEJJOJJGD actor,Fi_Controller fight,double now){
         if(actor==null)return;var root=actor.GetTransform();if(!root)return;
         if(!samples.TryGetValue(actor.Pointer,out var sample)){sample=new();samples[actor.Pointer]=sample;}
         var animal=actor.TryCast<AnimalCtrl>();var animalRenderers=animal?.m_listRenderer;
@@ -48,7 +48,7 @@ internal static class ModelVisibilityTrace
         var animator=actor.GetAnimator();string state="none";
         if(animator && animator.layerCount>0){var a=animator.GetCurrentAnimatorStateInfo(0);state=$"{a.fullPathHash}/{a.normalizedTime:F3} next={(animator.IsInTransition(0)?animator.GetNextAnimatorStateInfo(0).fullPathHash:0)} speed={animator.speed} enabled={animator.enabled} cull={animator.cullingMode}";}
         var attr=actor.GetAttribute();
-        Write($"actor={actor.Pointer} name={actor.GetName()} hp={attr?.MKEIPLCMANH} side={attr?.IBLKPJDLABN} turn={fight.AHDOJFHBBFJ}/{fight.m_curOrder} current={Fi_Controller.m_curHero?.Pointer} phase={Fi_Controller.m_curPhase} launching={Fi_Controller.m_isLaunchingAttack} special={Fi_Controller.m_isSpecialAttack} flags={flags} renderers={total} enabled={enabled} forcedOff={forced} active={active} visible={visible} root={root.position} local={root.localPosition} scale={scale} bodyCenter={center} extent={extent} animalDodge={animal?.EDJIDCFHLOP} dodgeHome={animal?.OBGCHDBMLBJ} dodgeDest={animal?.HPNHCDEJGKK} animation={state}");
+        Write($"actor={actor.Pointer} name={actor.GetName()} hp={attr?.FPELJCJANGH} side={attr?.MDCFKOCMANF} turn={fight.NNFLBAEGJFN}/{fight.m_curOrder} current={Fi_Controller.m_curHero?.Pointer} phase={Fi_Controller.m_curPhase} launching={Fi_Controller.m_isLaunchingAttack} special={Fi_Controller.m_isSpecialAttack} flags={flags} renderers={total} enabled={enabled} forcedOff={forced} active={active} visible={visible} root={root.position} local={root.localPosition} scale={scale} bodyCenter={center} extent={extent} animalDodge={animal?.ODLGMHJABEI} dodgeHome={animal?.MIJLCFEHNDB} dodgeDest={animal?.DDAFOBCEEEJ} animation={state}");
     }
     static void Write(string line){
         if(writes++>=128)return;

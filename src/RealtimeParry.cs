@@ -8,13 +8,13 @@ namespace Vow.Counters;
 // fixed expiry from its input; hits never extend it or carry it to the next card.
 internal static class RealtimeParry
 {
-    // Native aryWeapon reader stores the weapon-key dictionary in ALAMACECLLD.
+    // Native aryWeapon reader stores the weapon-key dictionary in DAOMPAGIAIK.
     // Key 5 is archery (e.g. 속사 1002405); never infer it from the character's
     // equipped weapon because cross-weapon cards can be equipped independently.
     internal static float RangedGrace(ImpactTiming.Attack a){
-        if(a==null || a.debate || a.fightCard==null || a.fightCard.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack)return 0;
+        if(a==null || a.debate || a.fightCard==null || a.fightCard.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack)return 0;
         if(!a.archeryParry.HasValue){
-            var weapons=a.fightCard.ALAMACECLLD;
+            var weapons=a.fightCard.DAOMPAGIAIK;
             a.archeryParry=weapons!=null && weapons.Count==1 && weapons.ContainsKey(5);
         }
         return a.archeryParry.Value?DuelCounters.RangedGrace:0;
@@ -71,7 +71,7 @@ internal static class RealtimeParry
     static readonly HashSet<IntPtr> debateWarnings=new();
     static readonly HashSet<(int,float)> fightWarnings=new();
     internal static bool Allowed=>DuelCounters.NoDelay && Panel.InputAllowed && Application.isFocused && Time.timeScale>0 &&
-        !FICFPEHAJNJ.ODIOKGGBKEI && !UI_BattlePreviewUI.m_isOpen && !BattleModal.Visible;
+        !PHGCCAEHCHB.OGIOBCKDKHO && !UI_BattlePreviewUI.m_isOpen && !BattleModal.Visible;
 
     static bool Eligible(ImpactTiming.Attack a,out IntPtr victim,out Action guard,bool pose=false,bool early=false){
         victim=IntPtr.Zero;guard=null;
@@ -81,19 +81,19 @@ internal static class RealtimeParry
         if(LateParry.Target(a,out victim,out guard))return true;
         if((!early && a.preparing) || a.motionFinished || (!early && !a.debate && !a.animationLoaded))return false;
         if(a.debate){
-            if(a.debateCard?.HFBAJIGHOAF!=MMGEDKCCMHH.GANKBONOKGD.Attack ||
-               a.debater.m_debateAttribute.IBLKPJDLABN!=FMHEOPMKFJB.Enemy ||
+            if(a.debateCard?.DEDODPGACMI!=ALGDCHJGFKH.AHJCNIDMBBP.Attack ||
+               a.debater.m_debateAttribute.MDCFKOCMANF!=KOCEDLMAGHL.Enemy ||
                (!early && !De_Controller.m_isLaunchingAttack && (a.speech.m_listEventIndex?.Count??0)==0))return false;
             var targets=a.speech.m_listTarget;if(targets==null)return false;
-            foreach(var t in targets)if(t && PlayerBattleRules.Manual(true,t.GetHero(),t.m_debateAttribute.IBLKPJDLABN) && DuelCounters.Opposed(FMHEOPMKFJB.Enemy,t.m_debateAttribute.IBLKPJDLABN)){
+            foreach(var t in targets)if(t && PlayerBattleRules.Manual(true,t.GetHero(),t.m_debateAttribute.MDCFKOCMANF) && DuelCounters.Opposed(KOCEDLMAGHL.Enemy,t.m_debateAttribute.MDCFKOCMANF)){
                 victim=t.m_debateAttribute.Pointer;if(pose)guard=()=>CounterEffects.Rebut(t);return true;
             }
         }else{
-            if(a.fightCard?.HFBAJIGHOAF!=KJFOPOCBHBM.CCENIDMDCCN.Attack ||
-               a.fighter.GetAttribute().IBLKPJDLABN!=FMHEOPMKFJB.Enemy ||
+            if(a.fightCard?.DEDODPGACMI!=CPKABDGLLIM.MHPALKEHNBD.Attack ||
+               a.fighter.GetAttribute().MDCFKOCMANF!=KOCEDLMAGHL.Enemy ||
                (!early && !Fi_Controller.m_isLaunchingAttack && (a.fight.m_listEventIndex?.Count??0)==0))return false;
             var targets=Fi_Controller.m_listTargetHero;if(targets==null)return false;
-            foreach(var t in targets)if(t!=null && PlayerBattleRules.Manual(false,t.GetHero(),t.GetAttribute().IBLKPJDLABN) && DuelCounters.Opposed(FMHEOPMKFJB.Enemy,t.GetAttribute().IBLKPJDLABN)){
+            foreach(var t in targets)if(t!=null && PlayerBattleRules.Manual(false,t.GetHero(),t.GetAttribute().MDCFKOCMANF) && DuelCounters.Opposed(KOCEDLMAGHL.Enemy,t.GetAttribute().MDCFKOCMANF)){
                 victim=t.GetAttribute().Pointer;if(pose)guard=()=>CounterEffects.Guard(t);return true;
             }
         }
@@ -105,11 +105,11 @@ internal static class RealtimeParry
         LateParry.Collect(a,pressedVictims);
         if(a.debate){
             var targets=a.speech.m_listTarget;if(targets==null)return;
-            foreach(var t in targets)if(t && PlayerBattleRules.Manual(true,t.GetHero(),t.m_debateAttribute.IBLKPJDLABN))
+            foreach(var t in targets)if(t && PlayerBattleRules.Manual(true,t.GetHero(),t.m_debateAttribute.MDCFKOCMANF))
                 pressedVictims[t.m_debateAttribute.Pointer]=()=>CounterEffects.Rebut(t);
         }else{
             var targets=Fi_Controller.m_listTargetHero;if(targets==null)return;
-            foreach(var t in targets)if(t!=null && PlayerBattleRules.Manual(false,t.GetHero(),t.GetAttribute().IBLKPJDLABN))
+            foreach(var t in targets)if(t!=null && PlayerBattleRules.Manual(false,t.GetHero(),t.GetAttribute().MDCFKOCMANF))
                 pressedVictims[t.GetAttribute().Pointer]=()=>CounterEffects.Guard(t);
         }
     }
@@ -222,13 +222,13 @@ internal static class RealtimeParry
                 if(rate<=.0001f || state.length<=0)return;
                 if(a.debate){
                     var animation=a.speech.m_debateAnimation;var indices=a.speech.m_listEventIndex;
-                    if(animation?.DGBOCHKBFJG==null || indices==null)return;
+                    if(animation?.PMLBNKPPNIG==null || indices==null)return;
                     for(int i=0;i<Math.Min(128,indices.Count);i++){
-                        int j=indices[i];if(j<0 || j>=animation.DGBOCHKBFJG.Count)continue;
-                        var e=animation.DGBOCHKBFJG[j];if(e==null || !e.EBHFFNHELFB)continue;
-                        AttackPacing.PaceWarning(a,index,e.DHBBBOOGECL,(e.DHBBBOOGECL-normalized)*state.length/Math.Abs(animator.speed*state.speed*state.speedMultiplier));
-                        if(WarningDue(e.DHBBBOOGECL,normalized,state.length,rate)){
-                            debateWarnings.Add(e.Pointer);if(!a.cueWindows.ContainsKey((index,e.DHBBBOOGECL)))Audit(a,"cue-clock",$"clip={index} layer={layer} normalized={normalized:F4} contact={e.DHBBBOOGECL:F4} length={state.length:F4} rate={rate:F4}");ContactCue(a,index,e.DHBBBOOGECL);return;
+                        int j=indices[i];if(j<0 || j>=animation.PMLBNKPPNIG.Count)continue;
+                        var e=animation.PMLBNKPPNIG[j];if(e==null || !e.NIBBPLDGFKJ)continue;
+                        AttackPacing.PaceWarning(a,index,e.FKIMDECKPAD,(e.FKIMDECKPAD-normalized)*state.length/Math.Abs(animator.speed*state.speed*state.speedMultiplier));
+                        if(WarningDue(e.FKIMDECKPAD,normalized,state.length,rate)){
+                            debateWarnings.Add(e.Pointer);if(!a.cueWindows.ContainsKey((index,e.FKIMDECKPAD)))Audit(a,"cue-clock",$"clip={index} layer={layer} normalized={normalized:F4} contact={e.FKIMDECKPAD:F4} length={state.length:F4} rate={rate:F4}");ContactCue(a,index,e.FKIMDECKPAD);return;
                         }
                     }
                 }else{
@@ -236,16 +236,16 @@ internal static class RealtimeParry
                     // Read only events that native Update still has pending.
                     var animations=a.fight.m_listBattleAnimation;var indices=a.fight.m_listEventIndex;
                     if(animations==null || index<0 || index>=animations.Count || indices==null)return;
-                    var events=animations[index]?.DGBOCHKBFJG;if(events==null)return;
+                    var events=animations[index]?.PMLBNKPPNIG;if(events==null)return;
                     double observedRate=0;
                     bool sampled=a.quickBasic && a.singleCueClock.Sample(index,state.fullPathHash,normalized,Time.unscaledTimeAsDouble,out observedRate);
                     for(int i=0;i<Math.Min(128,indices.Count);i++){
                         int j=indices[i];if(j<0 || j>=events.Count)continue;
-                        var e=events[j];if(e==null || !PerHitParry.IsParryContact(a,index,e.DHBBBOOGECL))continue;
-                        if(!a.quickBasic)AttackPacing.PaceWarning(a,index,e.DHBBBOOGECL,(e.DHBBBOOGECL-normalized)*state.length/Math.Abs(animator.speed*state.speed*state.speedMultiplier));
-                        bool due=a.quickBasic?sampled&&SingleCueClock.Due(e.DHBBBOOGECL,normalized,observedRate,SingleCueLead(a)):WarningDue(e.DHBBBOOGECL,normalized,state.length,rate);
+                        var e=events[j];if(e==null || !PerHitParry.IsParryContact(a,index,e.FKIMDECKPAD))continue;
+                        if(!a.quickBasic)AttackPacing.PaceWarning(a,index,e.FKIMDECKPAD,(e.FKIMDECKPAD-normalized)*state.length/Math.Abs(animator.speed*state.speed*state.speedMultiplier));
+                        bool due=a.quickBasic?sampled&&SingleCueClock.Due(e.FKIMDECKPAD,normalized,observedRate,SingleCueLead(a)):WarningDue(e.FKIMDECKPAD,normalized,state.length,rate);
                         if(due){
-                            if(!a.cueWindows.ContainsKey((index,e.DHBBBOOGECL)))Audit(a,"cue-clock",$"clip={index} layer={layer} normalized={normalized:F4} contact={e.DHBBBOOGECL:F4} length={state.length:F4} rate={rate:F4} observedNormalizedRate={observedRate:F5} singleLead={a.singleCueLead:F4}");ContactCue(a,index,e.DHBBBOOGECL);return;
+                            if(!a.cueWindows.ContainsKey((index,e.FKIMDECKPAD)))Audit(a,"cue-clock",$"clip={index} layer={layer} normalized={normalized:F4} contact={e.FKIMDECKPAD:F4} length={state.length:F4} rate={rate:F4} observedNormalizedRate={observedRate:F5} singleLead={a.singleCueLead:F4}");ContactCue(a,index,e.FKIMDECKPAD);return;
                         }
                     }
                 }
@@ -265,7 +265,7 @@ internal static class RealtimeParry
         if(targets!=null)for(int i=0;i<Math.Min(128,targets.Count);i++){
             var t=targets[i];if(t==null)continue;
             var attr=t.GetAttribute();
-            if(attr!=null && PlayerBattleRules.Manual(false,t.GetHero(),attr.IBLKPJDLABN))
+            if(attr!=null && PlayerBattleRules.Manual(false,t.GetHero(),attr.MDCFKOCMANF))
                 seconds=Math.Min(seconds,(float)DefenderDeadline(a,attr.Pointer,0,seconds));
         }
         return a.singleCueLead=Math.Max(.01f,seconds);
@@ -337,8 +337,8 @@ internal static class RealtimeParry
             if(now-auditAt>=60){auditAt=now;auditCount=0;}
             if(auditCount++>=240)return;
             string path=System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath,"DuelCounters-timing.log");
-            
-            CombatLog.Write(path,262144,DateTime.Now.ToString("s")+$" t={now:F4} {phase} attack={a?.GetHashCode()} card={a?.fightCard?.OJPECMNINNA} advance={DuelCounters.TimingAdvance:F3} pre={DuelCounters.TimingWindow:F3} post={DuelCounters.PostWindow:F3} press={pressedAt:F4} cue={a?.lastCueAt:F4} scale={Time.timeScale:F4} {detail}"+Environment.NewLine);
+
+            CombatLog.Write(path,262144,DateTime.Now.ToString("s")+$" t={now:F4} {phase} attack={a?.GetHashCode()} card={a?.fightCard?.GNBJMIDPNMF} advance={DuelCounters.TimingAdvance:F3} pre={DuelCounters.TimingWindow:F3} post={DuelCounters.PostWindow:F3} press={pressedAt:F4} cue={a?.lastCueAt:F4} scale={Time.timeScale:F4} {detail}"+Environment.NewLine);
         }catch{}
 #endif
     }

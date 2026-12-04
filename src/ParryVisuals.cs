@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using BepInEx.Configuration;
 namespace Vow.Counters;
@@ -17,8 +17,8 @@ internal static class ParryVisuals
     internal static float EffectSpeed=>Mathf.Clamp(effectSpeed?.Value??1f,.25f,3f);
     internal static float EffectScale=>Mathf.Clamp(effectScale?.Value??1.6f,.25f,3f);
     internal static float EffectGlow=>Mathf.Clamp(effectGlow?.Value??2f,1f,5f);
-    internal static bool Visible=>Panel.InputAllowed && !BattleModal.Visible && !UI_LoadUI.m_isLoading && !FICFPEHAJNJ.ODIOKGGBKEI && Time.timeScale>0 &&
-        (Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd || De_Controller.m_isInDebate&&De_Controller.EBACHLGLNGD&&!De_Controller.EBACHLGLNGD.m_isEnd);
+    internal static bool Visible=>Panel.InputAllowed && !BattleModal.Visible && !UI_LoadUI.m_isLoading && !PHGCCAEHCHB.OGIOBCKDKHO && Time.timeScale>0 &&
+        (Fi_Controller.m_isInBattle&&!Fi_Controller.m_isEnd || De_Controller.m_isInDebate&&De_Controller.LLKIMGGKPLM&&!De_Controller.LLKIMGGKPLM.m_isEnd);
     struct Burst {internal IntPtr victim;internal Vector3 position,direction;internal double at;internal bool active,heavy;}
     static readonly Burst[] bursts=new Burst[6];
     static int cursor;
@@ -30,7 +30,7 @@ internal static class ParryVisuals
         if(notes++<20)DuelCounters.StabilityNote("visual " +text);
     }
     internal static int Cost(ImpactTiming.Attack a){
-        try{return a==null?0:a.debate?a.debater.m_debateAttribute.HIMGMJJKFFL(a.debateCard,false):a.fighter.GetAttribute().HIMGMJJKFFL(a.fightCard,false);}
+        try{return a==null?0:a.debate?a.debater.m_debateAttribute.HEIEHODPMOI(a.debateCard,false):a.fighter.GetAttribute().HEIEHODPMOI(a.fightCard,false);}
         catch(Exception ex){Note("cost fallback: "+ex.Message);return 0;}
     }
     internal static void Install(DuelCounters mod){
@@ -77,7 +77,7 @@ internal static class ParryVisuals
         Panel.Switch("성공 추가 효과 · 고휘도 불꽃 / 짧은 교차 섬광",extraImpact);
         Panel.Slider("추가 충돌 효과 크기",impactScale,.5f,2,.1f);
     }
-    internal static void Success(ImpactTiming.Attack attack,IntPtr attr,GKHLLOOEEFN defender,NPCCtrl debateDefender){
+    internal static void Success(ImpactTiming.Attack attack,IntPtr attr,EPLEJJOJJGD defender,NPCCtrl debateDefender){
         if(success?.Value!=true || !Visible || attack==null || !attack.Valid())return;
         Transform root=null,attacker=null;
         float height=1.1f;
@@ -205,7 +205,7 @@ internal static class ParryVisuals
     internal static int Cost(ImpactTiming.Attack a)=>0;
     internal static void Install(DuelCounters m){}
     internal static void Settings(){}
-    internal static void Success(ImpactTiming.Attack a,IntPtr p,GKHLLOOEEFN f,NPCCtrl d){}
+    internal static void Success(ImpactTiming.Attack a,IntPtr p,EPLEJJOJJGD f,NPCCtrl d){}
     internal static void Reset(){}
     internal static void Draw(){}
 #endif

@@ -33,7 +33,7 @@ internal sealed class TwoHandBrace
     readonly Arm left,right;
     readonly bool bow;
     float elapsed;
-    TwoHandBrace(GKHLLOOEEFN hero,Animator animator,bool leftHandWeapon){
+    TwoHandBrace(EPLEJJOJJGD hero,Animator animator,bool leftHandWeapon){
         root=hero.GetTransform();bow=leftHandWeapon;
         var bones=animator && animator.isHuman?null:root.GetComponentsInChildren<Transform>(true);
         Transform Bone(HumanBodyBones b,params string[] names){
@@ -47,7 +47,7 @@ internal sealed class TwoHandBrace
         left=new Arm{top=Bone(HumanBodyBones.LeftUpperArm,"leftarm","leftupperarm","lupperarm","cfjarm00l"),elbow=Bone(HumanBodyBones.LeftLowerArm,"leftforearm","leftlowerarm","lforearm","cfjforearm01l"),wrist=Bone(HumanBodyBones.LeftHand,"lefthand","lhand","cfjhandl")};
         right=new Arm{top=Bone(HumanBodyBones.RightUpperArm,"rightarm","rightupperarm","rupperarm","cfjarm00r"),elbow=Bone(HumanBodyBones.RightLowerArm,"rightforearm","rightlowerarm","rforearm","cfjforearm01r"),wrist=Bone(HumanBodyBones.RightHand,"righthand","rhand","cfjhandr")};
     }
-    internal static void Start(GKHLLOOEEFN hero,Animator animator,bool bow){
+    internal static void Start(EPLEJJOJJGD hero,Animator animator,bool bow){
         var root=hero.GetTransform();if(!root)return;
         for(int i=shown.Count-1;i>=0;i--)if(shown[i].root==root)shown.RemoveAt(i);
         var key=(root.GetInstanceID(),animator?animator.GetInstanceID():0,bow);

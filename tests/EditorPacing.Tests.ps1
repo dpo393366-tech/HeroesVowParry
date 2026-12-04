@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$GameDir)
+﻿param([Parameter(Mandatory=$true)][string]$GameDir)
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot
 $out=Join-Path $repo 'bin/editor-pacing-tests'
